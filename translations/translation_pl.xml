@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Ciężka mięsna rasa terminalna - doskonała chuda tusza i szybki wzrost. Je więcej, mało wełny."/>
+		<text name="breed_desc_suffolk" text="Popularny baran terminalny - szybko rosnące jagnięta i wysoka wydajność mięsna. Skromna wełna."/>
+		<text name="breed_desc_blue_faced_leicester" text="Ceniony baran mateczny/krzyżowy - delikatna wełna i bardzo produktywne jagnięta mieszańce."/>
+		<text name="breed_desc_blackface" text="Wytrzymała szkocka rasa górska - dobrze znosi ubogie pastwiska, niskie potrzeby paszowe, dużo grubej wełny."/>
+		<text name="breed_desc_jacob" text="Rasa zachowawcza o charakterystycznym runie - niskie potrzeby paszowe i cenna wełna specjalistyczna."/>
+		<text name="breed_desc_cheviot" text="Wytrzymała rasa wzgórzowa - odporna na pogodę i mało wymagająca, dobra wełna i mięso."/>
+		<text name="breed_desc_belclare" text="Produktywna irlandzka rasa mateczna - dobry wzrost i solidne wszechstronne wyniki."/>
+		<text name="breed_desc_kerry_hill" text="Atrakcyjna rasa dwukierunkowa - wełna wysokiej jakości i stała produkcja mięsa."/>
+		<text name="breed_desc_border_leicester" text="Duża długowełnista rasa mateczna - ciężkie runo i silne matki mieszańce."/>
+		<text name="breed_desc_norfolk" text="Rzadka wytrzymała rasa zachowawcza (rogata) - oszczędny wypasacz odpowiedni na ubogie pastwiska."/>
+		<text name="breed_desc_easycare" text="Nowoczesna rasa bezobsługowa - sama zrzuca runo (bez strzyżenia), wytrzymała i oszczędna w paszy. Bardzo mało wełny."/>
+		<text name="breed_desc_dorset" text="Wszechstronna biała rasa mięsna (rogata) - kryje poza sezonem dla jagniąt przez cały rok, dobra wełna."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Owca Texel"/>
+		<text name="fillType_ram_texel" text="Baran Texel"/>
+		<text name="fillType_sheep_suffolk" text="Owca Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Baran Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Owca Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Baran Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Owca Black Face"/>
+		<text name="fillType_ram_blackface" text="Baran Black Face"/>
+		<text name="fillType_sheep_jacob" text="Owca Jacob"/>
+		<text name="fillType_ram_jacob" text="Baran Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Owca Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Baran Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Owca Belclare"/>
+		<text name="fillType_ram_belclare" text="Baran Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Owca Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Baran Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Owca Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Baran Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Owca Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Baran Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Owca EasyCare"/>
+		<text name="fillType_ram_easycare" text="Baran EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Owca Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Baran Dorset Horn"/>
+	</texts>
+</l10n>

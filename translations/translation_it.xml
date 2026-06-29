@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Razza da carne terminale pesante - ottima carcassa magra e crescita rapida. Mangia di più, poca lana."/>
+		<text name="breed_desc_suffolk" text="Ariete terminale popolare - agnelli a rapida crescita e buona resa in carne. Lana modesta."/>
+		<text name="breed_desc_blue_faced_leicester" text="Ariete materno/da incrocio pregiato - lana fine e agnelli incrociati molto produttivi."/>
+		<text name="breed_desc_blackface" text="Robusta razza montana scozzese - prospera su pascoli poveri, basso fabbisogno alimentare, lana grossolana abbondante."/>
+		<text name="breed_desc_jacob" text="Razza storica dal vello distintivo - basso fabbisogno alimentare e lana speciale di alto valore."/>
+		<text name="breed_desc_cheviot" text="Razza collinare robusta - resistente alle intemperie e poco esigente, buona lana e carne."/>
+		<text name="breed_desc_belclare" text="Produttiva razza materna irlandese - buona crescita e solide prestazioni complessive."/>
+		<text name="breed_desc_kerry_hill" text="Razza a duplice attitudine attraente - lana di qualità e produzione costante di carne."/>
+		<text name="breed_desc_border_leicester" text="Grande razza materna a lana lunga - vello pesante e robuste madri da incrocio."/>
+		<text name="breed_desc_norfolk" text="Rara razza storica robusta (con corna) - pascolatrice parsimoniosa adatta a pascoli poveri."/>
+		<text name="breed_desc_easycare" text="Razza moderna a bassa manutenzione - perde il vello da sola (niente tosatura), robusta ed efficiente nei consumi. Pochissima lana."/>
+		<text name="breed_desc_dorset" text="Versatile razza da carne bianca (con corna) - si riproduce fuori stagione per agnelli tutto l'anno, buona lana."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Pecora Texel"/>
+		<text name="fillType_ram_texel" text="Ariete Texel"/>
+		<text name="fillType_sheep_suffolk" text="Pecora Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Ariete Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Pecora Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Ariete Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Pecora Black Face"/>
+		<text name="fillType_ram_blackface" text="Ariete Black Face"/>
+		<text name="fillType_sheep_jacob" text="Pecora Jacob"/>
+		<text name="fillType_ram_jacob" text="Ariete Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Pecora Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Ariete Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Pecora Belclare"/>
+		<text name="fillType_ram_belclare" text="Ariete Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Pecora Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Ariete Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Pecora Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Ariete Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Pecora Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Ariete Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Pecora EasyCare"/>
+		<text name="fillType_ram_easycare" text="Ariete EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Pecora Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Ariete Dorset Horn"/>
+	</texts>
+</l10n>

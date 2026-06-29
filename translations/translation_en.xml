@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed display names (match the keys maps/bridges use; safe to duplicate) -->
+		<text name="breed_texel"                text="Texel"/>
+		<text name="breed_suffolk"              text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface"            text="Black Face (Mountain)"/>
+		<text name="breed_jacob"                text="Jacob"/>
+		<text name="breed_cheviot"              text="Cheviot"/>
+		<text name="breed_belclare"             text="Belclare"/>
+		<text name="breed_kerry_hill"           text="Kerry Hill"/>
+		<text name="breed_border_leicester"     text="Border Leicester"/>
+		<text name="breed_norfolk"              text="Norfolk Horn"/>
+		<text name="breed_easycare"             text="EasyCare"/>
+		<text name="breed_dorset"               text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu (what each breed is good at) -->
+		<text name="breed_desc_texel"                text="Heavy terminal meat breed - excellent lean carcass and fast growth. Eats more, low wool."/>
+		<text name="breed_desc_suffolk"              text="Popular terminal sire - fast-growing lambs and strong meat yield. Modest wool."/>
+		<text name="breed_desc_blue_faced_leicester" text="Prized maternal/crossing sire - fine wool and very productive crossbred lambs."/>
+		<text name="breed_desc_blackface"            text="Hardy Scottish hill breed - thrives on rough grazing, low feed needs, heavy coarse wool."/>
+		<text name="breed_desc_jacob"                text="Heritage breed with a distinctive fleece - light feed needs and high-value speciality wool."/>
+		<text name="breed_desc_cheviot"              text="Hardy hill breed - weather-resistant and low-maintenance, good wool and meat."/>
+		<text name="breed_desc_belclare"             text="Productive Irish maternal breed - good growth and strong all-round performance."/>
+		<text name="breed_desc_kerry_hill"           text="Attractive dual-purpose breed - quality wool with steady meat production."/>
+		<text name="breed_desc_border_leicester"     text="Large longwool maternal breed - heavy fleece and strong crossbred mothers."/>
+		<text name="breed_desc_norfolk"              text="Rare hardy heritage breed (horned) - a thrifty grazer suited to poor pasture."/>
+		<text name="breed_desc_easycare"             text="Modern low-maintenance breed - sheds its own fleece (no shearing), hardy and feed-efficient. Minimal wool."/>
+		<text name="breed_desc_dorset"               text="Versatile white meat breed (horned) - breeds out of season for year-round lambs, with good wool."/>
+
+		<!-- Fill type titles for breeds this pack defines: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel"                 text="Texel Ewe"/>
+		<text name="fillType_ram_texel"                   text="Texel Ram"/>
+		<text name="fillType_sheep_suffolk"               text="Suffolk Ewe"/>
+		<text name="fillType_ram_suffolk"                 text="Suffolk Ram"/>
+		<text name="fillType_sheep_blue_faced_leicester"  text="Blue Faced Leicester Ewe"/>
+		<text name="fillType_ram_blue_faced_leicester"    text="Blue Faced Leicester Ram"/>
+		<text name="fillType_sheep_blackface"   text="Black Face Ewe"/>
+		<text name="fillType_ram_blackface"     text="Black Face Ram"/>
+		<text name="fillType_sheep_jacob"       text="Jacob Ewe"/>
+		<text name="fillType_ram_jacob"         text="Jacob Ram"/>
+		<text name="fillType_sheep_cheviot"     text="Cheviot Ewe"/>
+		<text name="fillType_ram_cheviot"       text="Cheviot Ram"/>
+		<text name="fillType_sheep_belclare"    text="Belclare Ewe"/>
+		<text name="fillType_ram_belclare"      text="Belclare Ram"/>
+		<text name="fillType_sheep_kerry_hill"  text="Kerry Hill Ewe"/>
+		<text name="fillType_ram_kerry_hill"    text="Kerry Hill Ram"/>
+		<text name="fillType_sheep_border_leicester" text="Border Leicester Ewe"/>
+		<text name="fillType_ram_border_leicester"   text="Border Leicester Ram"/>
+		<text name="fillType_sheep_norfolk"     text="Norfolk Horn Ewe"/>
+		<text name="fillType_ram_norfolk"       text="Norfolk Horn Ram"/>
+		<text name="fillType_sheep_easycare"    text="EasyCare Ewe"/>
+		<text name="fillType_ram_easycare"      text="EasyCare Ram"/>
+		<text name="fillType_sheep_dorset"      text="Dorset Horn Ewe"/>
+		<text name="fillType_ram_dorset"        text="Dorset Horn Ram"/>
+	</texts>
+</l10n>

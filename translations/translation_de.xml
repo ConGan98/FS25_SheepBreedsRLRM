@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<text name="breed_texel"                text="Texel"/>
+		<text name="breed_suffolk"              text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface"            text="Schwarzkopf (Berg)"/>
+		<text name="breed_jacob"                text="Jakobschaf"/>
+		<text name="breed_cheviot"              text="Cheviot"/>
+		<text name="breed_belclare"             text="Belclare"/>
+		<text name="breed_kerry_hill"           text="Kerry Hill"/>
+		<text name="breed_border_leicester"     text="Border Leicester"/>
+		<text name="breed_norfolk"              text="Norfolk Horn"/>
+		<text name="breed_easycare"             text="EasyCare"/>
+		<text name="breed_dorset"               text="Dorset Horn"/>
+
+		<!-- Rasseninfo im Kaufmenue (wofuer jede Rasse gut ist) -->
+		<text name="breed_desc_texel"                text="Schwere Fleischrasse - hervorragender magerer Schlachtkoerper und schnelles Wachstum. Frisst mehr, wenig Wolle."/>
+		<text name="breed_desc_suffolk"              text="Beliebter Fleischvater - schnell wachsende Laemmer und hohe Fleischleistung. Maessige Wolle."/>
+		<text name="breed_desc_blue_faced_leicester" text="Geschaetzter Mutter-/Kreuzungsbock - feine Wolle und sehr produktive Kreuzungslaemmer."/>
+		<text name="breed_desc_blackface"            text="Robuste schottische Bergrasse - genuegsam, geringer Futterbedarf, viel grobe Wolle."/>
+		<text name="breed_desc_jacob"                text="Heritage-Rasse mit markantem Vlies - geringer Futterbedarf und hochwertige Spezialwolle."/>
+		<text name="breed_desc_cheviot"              text="Robuste Bergrasse - wetterfest und pflegeleicht, gute Wolle und Fleisch."/>
+		<text name="breed_desc_belclare"             text="Produktive irische Mutterrasse - gutes Wachstum und starke Allround-Leistung."/>
+		<text name="breed_desc_kerry_hill"           text="Attraktive Zweinutzungsrasse - hochwertige Wolle mit stetiger Fleischproduktion."/>
+		<text name="breed_desc_border_leicester"     text="Grosse Langwollrasse - schweres Vlies und starke Kreuzungsmuetter."/>
+		<text name="breed_desc_norfolk"              text="Seltene robuste Heritage-Rasse (gehoernt) - genuegsamer Weidegaenger fuer karge Weiden."/>
+		<text name="breed_desc_easycare"             text="Moderne pflegeleichte Rasse - wirft ihr Vlies selbst ab (keine Schur), robust und futtereffizient. Wenig Wolle."/>
+		<text name="breed_desc_dorset"               text="Vielseitige weisse Fleischrasse (gehoernt) - lammt auch ausserhalb der Saison fuer ganzjaehrige Laemmer, gute Wolle."/>
+
+		<text name="fillType_sheep_texel"                 text="Texel Mutterschaf"/>
+		<text name="fillType_ram_texel"                   text="Texel Bock"/>
+		<text name="fillType_sheep_suffolk"               text="Suffolk Mutterschaf"/>
+		<text name="fillType_ram_suffolk"                 text="Suffolk Bock"/>
+		<text name="fillType_sheep_blue_faced_leicester"  text="Blue Faced Leicester Mutterschaf"/>
+		<text name="fillType_ram_blue_faced_leicester"    text="Blue Faced Leicester Bock"/>
+		<text name="fillType_sheep_blackface"   text="Schwarzkopf Mutterschaf"/>
+		<text name="fillType_ram_blackface"     text="Schwarzkopf Bock"/>
+		<text name="fillType_sheep_jacob"       text="Jakobschaf Mutterschaf"/>
+		<text name="fillType_ram_jacob"         text="Jakobschaf Bock"/>
+		<text name="fillType_sheep_cheviot"     text="Cheviot Mutterschaf"/>
+		<text name="fillType_ram_cheviot"       text="Cheviot Bock"/>
+		<text name="fillType_sheep_belclare"    text="Belclare Mutterschaf"/>
+		<text name="fillType_ram_belclare"      text="Belclare Bock"/>
+		<text name="fillType_sheep_kerry_hill"  text="Kerry Hill Mutterschaf"/>
+		<text name="fillType_ram_kerry_hill"    text="Kerry Hill Bock"/>
+		<text name="fillType_sheep_border_leicester" text="Border Leicester Mutterschaf"/>
+		<text name="fillType_ram_border_leicester"   text="Border Leicester Bock"/>
+		<text name="fillType_sheep_norfolk"     text="Norfolk Horn Mutterschaf"/>
+		<text name="fillType_ram_norfolk"       text="Norfolk Horn Bock"/>
+		<text name="fillType_sheep_easycare"    text="EasyCare Mutterschaf"/>
+		<text name="fillType_ram_easycare"      text="EasyCare Bock"/>
+		<text name="fillType_sheep_dorset"      text="Dorset Horn Mutterschaf"/>
+		<text name="fillType_ram_dorset"        text="Dorset Horn Bock"/>
+	</texts>
+</l10n>

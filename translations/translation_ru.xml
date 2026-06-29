@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Тяжёлая мясная терминальная порода - отличная постная туша и быстрый рост. Ест больше, мало шерсти."/>
+		<text name="breed_desc_suffolk" text="Популярный терминальный баран - быстрорастущие ягнята и высокий выход мяса. Шерсти немного."/>
+		<text name="breed_desc_blue_faced_leicester" text="Ценный материнский баран - тонкая шерсть и очень продуктивные помесные ягнята."/>
+		<text name="breed_desc_blackface" text="Выносливая шотландская горная порода - довольствуется бедными пастбищами, низкие кормовые потребности, много грубой шерсти."/>
+		<text name="breed_desc_jacob" text="Старинная порода с характерным руном - низкие кормовые потребности и ценная специальная шерсть."/>
+		<text name="breed_desc_cheviot" text="Выносливая холмовая порода - устойчива к погоде и неприхотлива, хорошая шерсть и мясо."/>
+		<text name="breed_desc_belclare" text="Продуктивная ирландская материнская порода - хороший рост и крепкие универсальные показатели."/>
+		<text name="breed_desc_kerry_hill" text="Привлекательная порода двойного назначения - качественная шерсть и стабильное производство мяса."/>
+		<text name="breed_desc_border_leicester" text="Крупная длинношёрстная материнская порода - тяжёлое руно и крепкие помесные матки."/>
+		<text name="breed_desc_norfolk" text="Редкая выносливая старинная порода (рогатая) - экономная на корм, подходит для бедных пастбищ."/>
+		<text name="breed_desc_easycare" text="Современная неприхотливая порода - сама сбрасывает руно (без стрижки), выносливая и экономная в кормах. Очень мало шерсти."/>
+		<text name="breed_desc_dorset" text="Универсальная белая мясная порода (рогатая) - ягнится вне сезона, давая ягнят круглый год, хорошая шерсть."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Овца Texel"/>
+		<text name="fillType_ram_texel" text="Баран Texel"/>
+		<text name="fillType_sheep_suffolk" text="Овца Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Баран Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Овца Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Баран Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Овца Black Face"/>
+		<text name="fillType_ram_blackface" text="Баран Black Face"/>
+		<text name="fillType_sheep_jacob" text="Овца Jacob"/>
+		<text name="fillType_ram_jacob" text="Баран Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Овца Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Баран Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Овца Belclare"/>
+		<text name="fillType_ram_belclare" text="Баран Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Овца Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Баран Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Овца Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Баран Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Овца Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Баран Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Овца EasyCare"/>
+		<text name="fillType_ram_easycare" text="Баран EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Овца Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Баран Dorset Horn"/>
+	</texts>
+</l10n>

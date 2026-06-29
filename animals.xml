@@ -1,0 +1,1106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!--
+	RLRM Sheep Breeds Pack - adds buyable sheep breeds to Realistic Livestock RM
+	============================================================================
+	Adds 8 breeds (ewe + ram each): Texel, Suffolk, Blue Faced Leicester, Black Face
+	(Mountain), Jacob, Cheviot, Belclare, Kerry Hill. All are FULLY defined here, so
+	they are purchasable on ANY map - they do not depend on the map adding them.
+
+	HOW IT WORKS (slot-efficient - visualAnimalIndex slots are hard-capped at 32)
+	  1. <configOverrides> swaps the whole SHEEP model config for our copy
+	     (models/sheep/animals.xml). That copy keeps every base index (1-15) intact
+	     and adds just THREE shared slots: 16=baby, 17=kid, 18=adult. Each shared
+	     slot carries one texture VARIATION per breed (1=Texel 2=Suffolk 3=BFL
+	     4=BlackFace 5=Jacob 6=Cheviot 7=Belclare 8=KerryHill).
+	  2. Each subType below is a full definition (gender, weights, prices, feed,
+	     wool, reproduction) whose visuals point at slots 16/17/18 with a
+	     <textureIndexes> filter selecting that breed's variation. Horned breeds also
+	     carry horns="true" on the adult visual (read by Script/Horns.lua).
+	  3. Textures: paint a bigger diffuse atlas, repoint the i3d <Texture>, and set
+	     the per-variation tiles on slots 16/17/18 (see models/sheep/animals.xml).
+
+	ADDING A BREED costs no new slots: add one <texture> (variation N) to each of
+	slots 16/17/18 in models/sheep/animals.xml, then copy a subType pair below and
+	set its <textureIndexes> to N (+ a fillType in fillTypes.xml and a name in
+	translations/).
+
+	NOTE on maps that ALSO define one of these breeds (e.g. Witcombe defines Texel/
+	Suffolk/BFL): RLRM skips re-creating the subtype, then applies our properties +
+	textures on top - so the breed shows OUR stats/texture there. To instead defer to
+	such a map, that breed would need a Lua "define-only-if-absent" guard.
+-->
+<animals>
+	<!-- Replace the SHEEP model config with our copy (base 1-15 + shared 16/17/18) -->
+	<configOverrides>
+		<override type="SHEEP" configFilename="models/sheep/animals.xml"/>
+	</configOverrides>
+
+	<!-- Re-register breed display names + marker colours (harmless if the map
+	     already did; ensures names resolve even when loaded standalone). -->
+	<breeds>
+		<breed name="TEXEL"                displayName="$l10n_breed_texel"                markerColour="0.9 0.9 0.85"/>
+		<breed name="SUFFOLK"              displayName="$l10n_breed_suffolk"              markerColour="0.15 0.15 0.15"/>
+		<breed name="BLUE_FACED_LEICESTER" displayName="$l10n_breed_blue_faced_leicester" markerColour="0.45 0.55 0.75"/>
+		<breed name="BLACKFACE"            displayName="$l10n_breed_blackface"            markerColour="0.2 0.2 0.2"/>
+		<breed name="JACOB"                displayName="$l10n_breed_jacob"                markerColour="0.4 0.3 0.25"/>
+		<breed name="CHEVIOT"              displayName="$l10n_breed_cheviot"              markerColour="0.9 0.9 0.85"/>
+		<breed name="BELCLARE"             displayName="$l10n_breed_belclare"             markerColour="0.85 0.8 0.7"/>
+		<breed name="KERRY_HILL"           displayName="$l10n_breed_kerry_hill"           markerColour="0.8 0.8 0.8"/>
+		<breed name="BORDER_LEICESTER"     displayName="$l10n_breed_border_leicester"     markerColour="0.9 0.85 0.8"/>
+		<breed name="NORFOLK"              displayName="$l10n_breed_norfolk"              markerColour="0.25 0.2 0.2"/>
+		<breed name="EASYCARE"             displayName="$l10n_breed_easycare"             markerColour="0.9 0.9 0.85"/>
+		<breed name="DORSET"               displayName="$l10n_breed_dorset"               markerColour="0.92 0.9 0.85"/>
+	</breeds>
+
+	<animal type="SHEEP">
+
+		<!-- Breeds calibrated against RLRM base sheep; per-breed AND per-age store icons
+		     (images/<BREED>_BABY.dds, _LAMB.dds, .dds); breed info blurb; base reproduction.
+		     Horned breeds (horns="true" on adult visual) read by Script/Horns.lua. -->
+
+		<!-- ===== TEXEL = variation 1 | icons TEXEL(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_TEXEL" fillTypeName="SHEEP_TEXEL" gender="female" minWeight="5.6" targetWeight="75.0" maxWeight="135.0" breed="TEXEL">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/TEXEL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_texel</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>1</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/TEXEL_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_texel</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>1</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/TEXEL.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_texel</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>1</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="1000"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="74"/><key ageMonth="36" value="930"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="48"/><key ageMonth="18" value="81"/></water>
+				<food><key ageMonth="0" value="9"/><key ageMonth="5" value="57"/><key ageMonth="18" value="116"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="12"/><key ageMonth="18" value="60"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_TEXEL" fillTypeName="RAM_TEXEL" gender="male" minWeight="6.3" targetWeight="100.0" maxWeight="150.0" breed="TEXEL">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/TEXEL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_texel</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>1</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/TEXEL_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_texel</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>1</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/TEXEL.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_texel</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>1</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="125"/><key ageMonth="36" value="1250"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="106"/><key ageMonth="36" value="1088"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="54"/><key ageMonth="18" value="86"/></water>
+				<food><key ageMonth="0" value="9"/><key ageMonth="5" value="62"/><key ageMonth="18" value="126"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="12"/><key ageMonth="18" value="60"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== SUFFOLK = variation 2 | icons SUFFOLK(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_SUFFOLK" fillTypeName="SHEEP_SUFFOLK" gender="female" minWeight="5.6" targetWeight="75.0" maxWeight="135.0" breed="SUFFOLK">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/SUFFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_suffolk</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>2</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/SUFFOLK_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_suffolk</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>2</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/SUFFOLK.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_suffolk</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>2</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="81"/><key ageMonth="36" value="900"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="66"/><key ageMonth="36" value="837"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="48"/><key ageMonth="18" value="81"/></water>
+				<food><key ageMonth="0" value="9"/><key ageMonth="5" value="57"/><key ageMonth="18" value="116"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="12"/><key ageMonth="18" value="60"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_SUFFOLK" fillTypeName="RAM_SUFFOLK" gender="male" minWeight="6.3" targetWeight="100.0" maxWeight="150.0" breed="SUFFOLK">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/SUFFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_suffolk</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>2</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/SUFFOLK_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_suffolk</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>2</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/SUFFOLK.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_suffolk</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>2</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="113"/><key ageMonth="36" value="1130"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="96"/><key ageMonth="36" value="983"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="54"/><key ageMonth="18" value="86"/></water>
+				<food><key ageMonth="0" value="9"/><key ageMonth="5" value="62"/><key ageMonth="18" value="126"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="12"/><key ageMonth="18" value="60"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== BLUE_FACED_LEICESTER = variation 3 | icons BLUE_FACED_LEICESTER(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_BLUE_FACED_LEICESTER" fillTypeName="SHEEP_BLUE_FACED_LEICESTER" gender="female" minWeight="5.4" targetWeight="70.0" maxWeight="135.0" breed="BLUE_FACED_LEICESTER">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BLUE_FACED_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blue_faced_leicester</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>3</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BLUE_FACED_LEICESTER_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blue_faced_leicester</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>3</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BLUE_FACED_LEICESTER.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blue_faced_leicester</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>3</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="1000"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="74"/><key ageMonth="36" value="930"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="46"/><key ageMonth="18" value="77"/></water>
+				<food><key ageMonth="0" value="8"/><key ageMonth="5" value="54"/><key ageMonth="18" value="112"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_BLUE_FACED_LEICESTER" fillTypeName="RAM_BLUE_FACED_LEICESTER" gender="male" minWeight="6.0" targetWeight="92.0" maxWeight="150.0" breed="BLUE_FACED_LEICESTER">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BLUE_FACED_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blue_faced_leicester</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>3</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BLUE_FACED_LEICESTER_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blue_faced_leicester</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>3</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BLUE_FACED_LEICESTER.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blue_faced_leicester</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>3</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="125"/><key ageMonth="36" value="1250"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="106"/><key ageMonth="36" value="1088"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="51"/><key ageMonth="18" value="81"/></water>
+				<food><key ageMonth="0" value="8"/><key ageMonth="5" value="58"/><key ageMonth="18" value="120"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== BLACKFACE = variation 4 (horned) | icons BLACKFACE(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_BLACKFACE" fillTypeName="SHEEP_BLACKFACE" gender="female" minWeight="4.9" targetWeight="58.0" maxWeight="135.0" breed="BLACKFACE">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BLACKFACE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blackface</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>4</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BLACKFACE_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blackface</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>4</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BLACKFACE.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_blackface</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>4</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="63"/><key ageMonth="36" value="700"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="52"/><key ageMonth="36" value="651"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="42"/><key ageMonth="18" value="67"/></water>
+				<food><key ageMonth="0" value="6"/><key ageMonth="5" value="47"/><key ageMonth="18" value="101"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_BLACKFACE" fillTypeName="RAM_BLACKFACE" gender="male" minWeight="5.4" targetWeight="78.0" maxWeight="150.0" breed="BLACKFACE">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BLACKFACE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blackface</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>4</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BLACKFACE_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_blackface</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>4</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BLACKFACE.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_blackface</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>4</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="88"/><key ageMonth="36" value="875"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="75"/><key ageMonth="36" value="761"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="46"/><key ageMonth="18" value="71"/></water>
+				<food><key ageMonth="0" value="6"/><key ageMonth="5" value="51"/><key ageMonth="18" value="109"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== JACOB = variation 5 (horned) | icons JACOB(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_JACOB" fillTypeName="SHEEP_JACOB" gender="female" minWeight="4.5" targetWeight="48.0" maxWeight="135.0" breed="JACOB">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/JACOB_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_jacob</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>5</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/JACOB_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_jacob</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>5</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/JACOB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_jacob</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>5</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="58"/><key ageMonth="36" value="650"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="48"/><key ageMonth="36" value="604"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="3"/><key ageMonth="5" value="38"/><key ageMonth="18" value="59"/></water>
+				<food><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="93"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_JACOB" fillTypeName="RAM_JACOB" gender="male" minWeight="4.9" targetWeight="64.0" maxWeight="150.0" breed="JACOB">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/JACOB_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_jacob</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>5</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/JACOB_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_jacob</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>5</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/JACOB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_jacob</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>5</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="80"/><key ageMonth="36" value="800"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="68"/><key ageMonth="36" value="696"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="3"/><key ageMonth="5" value="41"/><key ageMonth="18" value="62"/></water>
+				<food><key ageMonth="0" value="4"/><key ageMonth="5" value="44"/><key ageMonth="18" value="98"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== CHEVIOT = variation 6 | icons CHEVIOT(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_CHEVIOT" fillTypeName="SHEEP_CHEVIOT" gender="female" minWeight="4.7" targetWeight="55.0" maxWeight="135.0" breed="CHEVIOT">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/CHEVIOT_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_cheviot</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/CHEVIOT_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_cheviot</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/CHEVIOT.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_cheviot</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>6</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="68"/><key ageMonth="36" value="750"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="56"/><key ageMonth="36" value="698"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="65"/></water>
+				<food><key ageMonth="0" value="5"/><key ageMonth="5" value="45"/><key ageMonth="18" value="99"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="16"/><key ageMonth="18" value="80"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_CHEVIOT" fillTypeName="RAM_CHEVIOT" gender="male" minWeight="5.2" targetWeight="73.0" maxWeight="150.0" breed="CHEVIOT">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/CHEVIOT_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_cheviot</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/CHEVIOT_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_cheviot</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/CHEVIOT.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_cheviot</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>6</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="94"/><key ageMonth="36" value="940"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="80"/><key ageMonth="36" value="818"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="45"/><key ageMonth="18" value="68"/></water>
+				<food><key ageMonth="0" value="5"/><key ageMonth="5" value="49"/><key ageMonth="18" value="105"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="16"/><key ageMonth="18" value="80"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== BELCLARE = variation 7 | icons BELCLARE(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_BELCLARE" fillTypeName="SHEEP_BELCLARE" gender="female" minWeight="5.2" targetWeight="65.0" maxWeight="135.0" breed="BELCLARE">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BELCLARE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_belclare</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>7</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BELCLARE_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_belclare</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>7</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BELCLARE.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_belclare</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>7</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="74"/><key ageMonth="36" value="820"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="61"/><key ageMonth="36" value="763"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="44"/><key ageMonth="18" value="73"/></water>
+				<food><key ageMonth="0" value="7"/><key ageMonth="5" value="51"/><key ageMonth="18" value="107"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_BELCLARE" fillTypeName="RAM_BELCLARE" gender="male" minWeight="5.7" targetWeight="86.0" maxWeight="150.0" breed="BELCLARE">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BELCLARE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_belclare</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>7</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BELCLARE_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_belclare</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>7</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BELCLARE.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_belclare</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>7</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="102"/><key ageMonth="36" value="1020"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="87"/><key ageMonth="36" value="887"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="49"/><key ageMonth="18" value="77"/></water>
+				<food><key ageMonth="0" value="7"/><key ageMonth="5" value="55"/><key ageMonth="18" value="115"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== KERRY_HILL = variation 8 | icons KERRYHILL(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_KERRY_HILL" fillTypeName="SHEEP_KERRY_HILL" gender="female" minWeight="4.7" targetWeight="55.0" maxWeight="135.0" breed="KERRY_HILL">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/KERRYHILL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_kerry_hill</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/KERRYHILL_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_kerry_hill</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/KERRYHILL.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_kerry_hill</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>8</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="36" value="780"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="57"/><key ageMonth="36" value="725"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="65"/></water>
+				<food><key ageMonth="0" value="5"/><key ageMonth="5" value="45"/><key ageMonth="18" value="99"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="16"/><key ageMonth="18" value="80"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_KERRY_HILL" fillTypeName="RAM_KERRY_HILL" gender="male" minWeight="5.2" targetWeight="73.0" maxWeight="150.0" breed="KERRY_HILL">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/KERRYHILL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_kerry_hill</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/KERRYHILL_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_kerry_hill</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/KERRYHILL.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_kerry_hill</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>8</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="98"/><key ageMonth="36" value="975"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="83"/><key ageMonth="36" value="848"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="45"/><key ageMonth="18" value="68"/></water>
+				<food><key ageMonth="0" value="5"/><key ageMonth="5" value="49"/><key ageMonth="18" value="105"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="16"/><key ageMonth="18" value="80"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== BORDER_LEICESTER = variation 9 | icons BORDER_LEICESTER(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_BORDER_LEICESTER" fillTypeName="SHEEP_BORDER_LEICESTER" gender="female" minWeight="5.6" targetWeight="75.0" maxWeight="135.0" breed="BORDER_LEICESTER">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BORDER_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_border_leicester</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>9</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BORDER_LEICESTER_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_border_leicester</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>9</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BORDER_LEICESTER.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_border_leicester</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>9</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="79"/><key ageMonth="36" value="880"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="65"/><key ageMonth="36" value="818"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="48"/><key ageMonth="18" value="81"/></water>
+				<food><key ageMonth="0" value="9"/><key ageMonth="5" value="57"/><key ageMonth="18" value="116"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_BORDER_LEICESTER" fillTypeName="RAM_BORDER_LEICESTER" gender="male" minWeight="6.3" targetWeight="100.0" maxWeight="150.0" breed="BORDER_LEICESTER">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/BORDER_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_border_leicester</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>9</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/BORDER_LEICESTER_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_border_leicester</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>9</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/BORDER_LEICESTER.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_border_leicester</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>9</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="110"/><key ageMonth="36" value="1100"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="94"/><key ageMonth="36" value="957"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="54"/><key ageMonth="18" value="86"/></water>
+				<food><key ageMonth="0" value="9"/><key ageMonth="5" value="62"/><key ageMonth="18" value="126"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== NORFOLK = variation 10 (horned) | icons NORFOLK(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_NORFOLK" fillTypeName="SHEEP_NORFOLK" gender="female" minWeight="4.7" targetWeight="55.0" maxWeight="135.0" breed="NORFOLK">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/NORFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_norfolk</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>10</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/NORFOLK_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_norfolk</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>10</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/NORFOLK.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_norfolk</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>10</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="72"/><key ageMonth="36" value="800"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="59"/><key ageMonth="36" value="744"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="65"/></water>
+				<food><key ageMonth="0" value="5"/><key ageMonth="5" value="45"/><key ageMonth="18" value="99"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="13"/><key ageMonth="18" value="65"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_NORFOLK" fillTypeName="RAM_NORFOLK" gender="male" minWeight="5.2" targetWeight="73.0" maxWeight="150.0" breed="NORFOLK">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/NORFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_norfolk</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>10</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/NORFOLK_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_norfolk</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>10</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/NORFOLK.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_norfolk</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>10</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="100"/><key ageMonth="36" value="1000"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="85"/><key ageMonth="36" value="870"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="45"/><key ageMonth="18" value="68"/></water>
+				<food><key ageMonth="0" value="5"/><key ageMonth="5" value="49"/><key ageMonth="18" value="105"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="13"/><key ageMonth="18" value="65"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== EASYCARE = variation 11 | icons EASYCARER(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_EASYCARE" fillTypeName="SHEEP_EASYCARE" gender="female" minWeight="5.0" targetWeight="60.0" maxWeight="135.0" breed="EASYCARE">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/EASYCARER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_easycare</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>11</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/EASYCARER_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_easycare</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>11</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/EASYCARER.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_easycare</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>11</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="68"/><key ageMonth="36" value="760"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="56"/><key ageMonth="36" value="707"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="43"/><key ageMonth="18" value="69"/></water>
+				<food><key ageMonth="0" value="6"/><key ageMonth="5" value="48"/><key ageMonth="18" value="103"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="9"/><key ageMonth="18" value="45"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_EASYCARE" fillTypeName="RAM_EASYCARE" gender="male" minWeight="5.5" targetWeight="80.0" maxWeight="150.0" breed="EASYCARE">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/EASYCARER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_easycare</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>11</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/EASYCARER_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_easycare</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>11</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/EASYCARER.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_easycare</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>11</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="96"/><key ageMonth="36" value="960"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="82"/><key ageMonth="36" value="835"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="47"/><key ageMonth="18" value="73"/></water>
+				<food><key ageMonth="0" value="6"/><key ageMonth="5" value="52"/><key ageMonth="18" value="111"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="9"/><key ageMonth="18" value="45"/></pallets>
+			</output>
+		</subType>
+
+		<!-- ===== DORSET = variation 12 (horned) | icons DORSET(_BABY/_LAMB) ===== -->
+		<subType subType="SHEEP_DORSET" fillTypeName="SHEEP_DORSET" gender="female" minWeight="5.0" targetWeight="62.0" maxWeight="135.0" breed="DORSET">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/DORSET_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_dorset</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>12</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/DORSET_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_dorset</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionSheepYoung</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>12</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/DORSET.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_dorset</description>
+					<description>$l10n_animal_descriptionSheepProfit</description>
+					<description>$l10n_animal_descriptionSheepFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_rl_descriptionSheepReproduction</description>
+					<textureIndexes><value>12</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<buyPrice><key ageMonth="0" value="76"/><key ageMonth="36" value="850"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="62"/><key ageMonth="36" value="790"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="43"/><key ageMonth="18" value="70"/></water>
+				<food><key ageMonth="0" value="7"/><key ageMonth="5" value="49"/><key ageMonth="18" value="105"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
+			</output>
+		</subType>
+		<subType subType="RAM_DORSET" fillTypeName="RAM_DORSET" gender="male" minWeight="5.7" targetWeight="84.0" maxWeight="150.0" breed="DORSET">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="16" image="images/DORSET_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_dorset</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>12</value></textureIndexes>
+				</visual>
+				<visual minAge="3" visualAnimalIndex="17" image="images/DORSET_LAMB.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
+					<description>$l10n_breed_desc_dorset</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionRamYoung</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>12</value></textureIndexes>
+				</visual>
+				<visual minAge="8" visualAnimalIndex="18" image="images/DORSET.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" horns="true">
+					<description>$l10n_breed_desc_dorset</description>
+					<description>$l10n_animal_descriptionRamFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_animal_descriptionMature</description>
+					<description>$l10n_animal_descriptionRamReproduction</description>
+					<textureIndexes><value>12</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="5" supported="false"/>
+			<buyPrice><key ageMonth="0" value="108"/><key ageMonth="36" value="1080"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="92"/><key ageMonth="36" value="940"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="48"/><key ageMonth="18" value="75"/></water>
+				<food><key ageMonth="0" value="7"/><key ageMonth="5" value="54"/><key ageMonth="18" value="114"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="5"/><key ageMonth="5" value="16"/><key ageMonth="18" value="35"/></manure>
+				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
+			</output>
+		</subType>
+
+	</animal>
+</animals>

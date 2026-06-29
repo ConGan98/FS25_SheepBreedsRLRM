@@ -1,0 +1,11 @@
+# OS / editor cruft
+desktop.ini
+Thumbs.db
+ehthumbs.db
+.DS_Store
+*~
+*.bak
+*.tmp
+
+# Build output (zip the folder contents to ship; don't commit the zip)
+*.zip

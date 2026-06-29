@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Zwaar terminaal vleesras - uitstekend mager karkas en snelle groei. Eet meer, weinig wol."/>
+		<text name="breed_desc_suffolk" text="Populaire terminale ram - snelgroeiende lammeren en hoge vleesopbrengst. Bescheiden wol."/>
+		<text name="breed_desc_blue_faced_leicester" text="Gewaardeerde moeder-/kruisingsram - fijne wol en zeer productieve kruislinglammeren."/>
+		<text name="breed_desc_blackface" text="Robuust Schots heuvelras - gedijt op schrale weiden, lage voerbehoefte, veel grove wol."/>
+		<text name="breed_desc_jacob" text="Erfgoedras met een kenmerkende vacht - lage voerbehoefte en hoogwaardige specialiteitswol."/>
+		<text name="breed_desc_cheviot" text="Robuust heuvelras - weerbestendig en onderhoudsarm, goede wol en vlees."/>
+		<text name="breed_desc_belclare" text="Productief Iers moederras - goede groei en sterke allroundprestaties."/>
+		<text name="breed_desc_kerry_hill" text="Aantrekkelijk tweeledig ras - kwaliteitswol met gestage vleesproductie."/>
+		<text name="breed_desc_border_leicester" text="Groot langwollig moederras - zware vacht en sterke kruisingsmoeders."/>
+		<text name="breed_desc_norfolk" text="Zeldzaam robuust erfgoedras (gehoornd) - zuinige grazer geschikt voor schrale weiden."/>
+		<text name="breed_desc_easycare" text="Modern onderhoudsarm ras - verliest zelf zijn vacht (geen scheren), robuust en voerefficiënt. Zeer weinig wol."/>
+		<text name="breed_desc_dorset" text="Veelzijdig wit vleesras (gehoornd) - lammert buiten het seizoen voor lammeren het hele jaar, goede wol."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Ooi Texel"/>
+		<text name="fillType_ram_texel" text="Ram Texel"/>
+		<text name="fillType_sheep_suffolk" text="Ooi Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Ram Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Ooi Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Ram Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Ooi Black Face"/>
+		<text name="fillType_ram_blackface" text="Ram Black Face"/>
+		<text name="fillType_sheep_jacob" text="Ooi Jacob"/>
+		<text name="fillType_ram_jacob" text="Ram Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Ooi Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Ram Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Ooi Belclare"/>
+		<text name="fillType_ram_belclare" text="Ram Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Ooi Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Ram Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Ooi Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Ram Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Ooi Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Ram Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Ooi EasyCare"/>
+		<text name="fillType_ram_easycare" text="Ram EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Ooi Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Ram Dorset Horn"/>
+	</texts>
+</l10n>

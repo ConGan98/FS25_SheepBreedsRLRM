@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<map xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="$data/shared/xml/schema/fillTypes.xsd">
+	<!--
+		Fill types for NEW buyable breeds this pack defines itself (not map breeds).
+		SHEEP_* = ewe (female), RAM_* = ram (male). Uses the base sheep HUD icon.
+	-->
+	<fillTypes>
+		<fillType name="SHEEP_TEXEL" title="$l10n_fillType_sheep_texel" showOnPriceTable="false">
+			<physics massPerLiter="75.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="900"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_TEXEL" title="$l10n_fillType_ram_texel" showOnPriceTable="false">
+			<physics massPerLiter="100.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="1100"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_SUFFOLK" title="$l10n_fillType_sheep_suffolk" showOnPriceTable="false">
+			<physics massPerLiter="70.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="800"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_SUFFOLK" title="$l10n_fillType_ram_suffolk" showOnPriceTable="false">
+			<physics massPerLiter="95.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="1100"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_BLUE_FACED_LEICESTER" title="$l10n_fillType_sheep_blue_faced_leicester" showOnPriceTable="false">
+			<physics massPerLiter="55.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="950"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_BLUE_FACED_LEICESTER" title="$l10n_fillType_ram_blue_faced_leicester" showOnPriceTable="false">
+			<physics massPerLiter="70.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="1250"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_BLACKFACE" title="$l10n_fillType_sheep_blackface" showOnPriceTable="false">
+			<physics massPerLiter="60.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="780"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_BLACKFACE" title="$l10n_fillType_ram_blackface" showOnPriceTable="false">
+			<physics massPerLiter="85.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="900"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_JACOB" title="$l10n_fillType_sheep_jacob" showOnPriceTable="false">
+			<physics massPerLiter="45.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="700"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_JACOB" title="$l10n_fillType_ram_jacob" showOnPriceTable="false">
+			<physics massPerLiter="60.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="850"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_CHEVIOT" title="$l10n_fillType_sheep_cheviot" showOnPriceTable="false">
+			<physics massPerLiter="55.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="760"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_CHEVIOT" title="$l10n_fillType_ram_cheviot" showOnPriceTable="false">
+			<physics massPerLiter="75.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="880"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_BELCLARE" title="$l10n_fillType_sheep_belclare" showOnPriceTable="false">
+			<physics massPerLiter="60.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="820"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_BELCLARE" title="$l10n_fillType_ram_belclare" showOnPriceTable="false">
+			<physics massPerLiter="80.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="950"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_KERRY_HILL" title="$l10n_fillType_sheep_kerry_hill" showOnPriceTable="false">
+			<physics massPerLiter="55.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="780"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_KERRY_HILL" title="$l10n_fillType_ram_kerry_hill" showOnPriceTable="false">
+			<physics massPerLiter="75.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="900"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_BORDER_LEICESTER" title="$l10n_fillType_sheep_border_leicester" showOnPriceTable="false">
+			<physics massPerLiter="75.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="850"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_BORDER_LEICESTER" title="$l10n_fillType_ram_border_leicester" showOnPriceTable="false">
+			<physics massPerLiter="95.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="1150"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_NORFOLK" title="$l10n_fillType_sheep_norfolk" showOnPriceTable="false">
+			<physics massPerLiter="55.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="760"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_NORFOLK" title="$l10n_fillType_ram_norfolk" showOnPriceTable="false">
+			<physics massPerLiter="75.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="900"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_EASYCARE" title="$l10n_fillType_sheep_easycare" showOnPriceTable="false">
+			<physics massPerLiter="60.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="760"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_EASYCARE" title="$l10n_fillType_ram_easycare" showOnPriceTable="false">
+			<physics massPerLiter="80.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="960"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="SHEEP_DORSET" title="$l10n_fillType_sheep_dorset" showOnPriceTable="false">
+			<physics massPerLiter="62.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="850"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+		<fillType name="RAM_DORSET" title="$l10n_fillType_ram_dorset" showOnPriceTable="false">
+			<physics massPerLiter="84.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="1080"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_sheep.png"/>
+		</fillType>
+	</fillTypes>
+</map>

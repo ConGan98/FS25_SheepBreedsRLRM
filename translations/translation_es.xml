@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Raza cárnica terminal pesada - excelente canal magra y rápido crecimiento. Come más, poca lana."/>
+		<text name="breed_desc_suffolk" text="Carnero terminal popular - corderos de rápido crecimiento y buen rendimiento cárnico. Lana modesta."/>
+		<text name="breed_desc_blue_faced_leicester" text="Apreciado carnero materno/de cruce - lana fina y corderos cruzados muy productivos."/>
+		<text name="breed_desc_blackface" text="Resistente raza de montaña escocesa - prospera en pastos pobres, bajo consumo, abundante lana basta."/>
+		<text name="breed_desc_jacob" text="Raza patrimonial de vellón distintivo - bajas necesidades de alimento y lana especial de alto valor."/>
+		<text name="breed_desc_cheviot" text="Resistente raza de colina - resistente al clima y de bajo mantenimiento, buena lana y carne."/>
+		<text name="breed_desc_belclare" text="Productiva raza materna irlandesa - buen crecimiento y sólido rendimiento general."/>
+		<text name="breed_desc_kerry_hill" text="Atractiva raza de doble propósito - lana de calidad y producción constante de carne."/>
+		<text name="breed_desc_border_leicester" text="Gran raza materna de lana larga - vellón pesado y fuertes madres de cruce."/>
+		<text name="breed_desc_norfolk" text="Rara raza patrimonial resistente (con cuernos) - pastoreadora frugal apta para pastos pobres."/>
+		<text name="breed_desc_easycare" text="Raza moderna de bajo mantenimiento - muda su vellón sola (sin esquila), resistente y eficiente en alimento. Muy poca lana."/>
+		<text name="breed_desc_dorset" text="Versátil raza cárnica blanca (con cuernos) - se reproduce fuera de temporada para corderos todo el año, buena lana."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Oveja Texel"/>
+		<text name="fillType_ram_texel" text="Carnero Texel"/>
+		<text name="fillType_sheep_suffolk" text="Oveja Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Carnero Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Oveja Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Carnero Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Oveja Black Face"/>
+		<text name="fillType_ram_blackface" text="Carnero Black Face"/>
+		<text name="fillType_sheep_jacob" text="Oveja Jacob"/>
+		<text name="fillType_ram_jacob" text="Carnero Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Oveja Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Carnero Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Oveja Belclare"/>
+		<text name="fillType_ram_belclare" text="Carnero Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Oveja Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Carnero Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Oveja Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Carnero Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Oveja Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Carnero Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Oveja EasyCare"/>
+		<text name="fillType_ram_easycare" text="Carnero EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Oveja Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Carnero Dorset Horn"/>
+	</texts>
+</l10n>

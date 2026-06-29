@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="107">
+	<author>Con_Gan</author>
+	<version>0.1.0.0</version>
+	<title>
+		<en>Sheep Breeds Pack for RLRM</en>
+		<de>Schafrassen-Paket für RLRM</de>
+	</title>
+	<description>
+		<en><![CDATA[Gives map-added sheep breeds (Texel, Suffolk, Blue Faced Leicester) their own dedicated, paintable mesh slots in Realistic Livestock RM - so they no longer render with base-game sheep textures.
+
+Requires Realistic Livestock - Ritter version (FS25_RealisticLivestockRM) and a map that adds these breeds (e.g. Witcombe Park Farm).]]></en>
+		<de><![CDATA[Gibt von Maps hinzugefuegten Schafrassen (Texel, Suffolk, Blue Faced Leicester) eigene, bemalbare Mesh-Slots in Realistic Livestock RM - damit sie nicht mehr mit den Basis-Texturen dargestellt werden.
+
+Benoetigt Realistic Livestock - Ritter version (FS25_RealisticLivestockRM) und eine Map, die diese Rassen hinzufuegt (z.B. Witcombe Park Farm).]]></de>
+	</description>
+	<iconFilename>icon.dds</iconFilename>
+	<multiplayer supported="true"/>
+	<extraSourceFiles>
+		<sourceFile filename="Script/main.lua" />
+	</extraSourceFiles>
+</modDesc>

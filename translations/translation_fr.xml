@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Race à viande terminale lourde - excellente carcasse maigre et croissance rapide. Mange plus, peu de laine."/>
+		<text name="breed_desc_suffolk" text="Bélier terminal populaire - agneaux à croissance rapide et fort rendement en viande. Laine modeste."/>
+		<text name="breed_desc_blue_faced_leicester" text="Bélier maternel/de croisement prisé - laine fine et agneaux croisés très productifs."/>
+		<text name="breed_desc_blackface" text="Race de montagne écossaise rustique - se contente de pâtures pauvres, faibles besoins alimentaires, laine grossière abondante."/>
+		<text name="breed_desc_jacob" text="Race patrimoniale à toison distinctive - faibles besoins alimentaires et laine de spécialité de grande valeur."/>
+		<text name="breed_desc_cheviot" text="Race de colline rustique - résistante aux intempéries et peu exigeante, bonne laine et bonne viande."/>
+		<text name="breed_desc_belclare" text="Race maternelle irlandaise productive - bonne croissance et solides performances polyvalentes."/>
+		<text name="breed_desc_kerry_hill" text="Race mixte attrayante - laine de qualité et production de viande régulière."/>
+		<text name="breed_desc_border_leicester" text="Grande race maternelle à laine longue - toison épaisse et bonnes mères croisées."/>
+		<text name="breed_desc_norfolk" text="Race patrimoniale rustique rare (à cornes) - brouteuse économe adaptée aux pâtures pauvres."/>
+		<text name="breed_desc_easycare" text="Race moderne facile d'entretien - perd sa toison toute seule (pas de tonte), rustique et économe en aliments. Très peu de laine."/>
+		<text name="breed_desc_dorset" text="Race à viande blanche polyvalente (à cornes) - se reproduit hors saison pour des agneaux toute l'année, bonne laine."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Brebis Texel"/>
+		<text name="fillType_ram_texel" text="Bélier Texel"/>
+		<text name="fillType_sheep_suffolk" text="Brebis Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Bélier Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Brebis Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Bélier Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Brebis Black Face"/>
+		<text name="fillType_ram_blackface" text="Bélier Black Face"/>
+		<text name="fillType_sheep_jacob" text="Brebis Jacob"/>
+		<text name="fillType_ram_jacob" text="Bélier Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Brebis Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Bélier Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Brebis Belclare"/>
+		<text name="fillType_ram_belclare" text="Bélier Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Brebis Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Bélier Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Brebis Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Bélier Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Brebis Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Bélier Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Brebis EasyCare"/>
+		<text name="fillType_ram_easycare" text="Bélier EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Brebis Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Bélier Dorset Horn"/>
+	</texts>
+</l10n>

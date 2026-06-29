@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!--
+	RLRM Sheep Breeds Pack - SHEEP model/husbandry config override
+	=================================================================
+	This file is registered in ../../animals.xml via:
+		<configOverrides><override type="SHEEP" configFilename="models/sheep/animals.xml"/></configOverrides>
+
+	A config override REPLACES the whole base SHEEP model config, so EVERY base
+	visual entry (the 4 base sheep breeds + the goat) MUST be reproduced here or
+	those animals lose their models. The base entries below are an exact copy of
+	RLRM's animals/domesticated/sheep/animals.xml, just pointing at our LOCAL i3d
+	copies and with explicit visualAnimalIndex numbers added for clarity.
+
+	visualAnimalIndex map (referenced from ../../animals.xml subType <visual> tags):
+		BASE (unchanged - keeps base breeds + goats working):
+		 1/ 2/ 3  = LANDRACE        baby / kid / adult   tile (0,1)
+		 4/ 5/ 6  = STEINSCHAF      baby / kid / adult   tile (0,0)
+		 7/ 8/ 9  = SWISS_MOUNTAIN  baby / kid / adult   tile (1,1)
+		10/11/12  = BLACK_WELSH     baby / kid / adult   tile (1,0)
+		13/14/15  = GOAT            baby / kid / adult
+		NEW - just THREE shared slots hold ALL the extra breeds (slot-efficient,
+		      cow-pack style). Each slot lists one <texture> VARIATION per breed;
+		      each breed picks its variation with <textureIndexes> in ../../animals.xml:
+		16  = extra-breeds BABY  mesh (sheepLambBaby) - variations: 1=Texel 2=Suffolk 3=BFL 4=BlackFace 5=Jacob 6=Cheviot 7=Belclare 8=KerryHill 9=BorderLeicester 10=Norfolk 11=EasyCare 12=Dorset
+		17  = extra-breeds KID   mesh (sheepLamb)     - variations: 1=Texel 2=Suffolk 3=BFL 4=BlackFace 5=Jacob 6=Cheviot 7=Belclare 8=KerryHill 9=BorderLeicester 10=Norfolk 11=EasyCare 12=Dorset
+		18  = extra-breeds ADULT mesh (sheepEwe)      - variations: 1=Texel 2=Suffolk 3=BFL 4=BlackFace 5=Jacob 6=Cheviot 7=Belclare 8=KerryHill 9=BorderLeicester 10=Norfolk 11=EasyCare 12=Dorset
+
+	Why only 3 slots? visualAnimalIndex slots are hard-capped (32) and base already
+	uses 15. One slot can hold many texture variations, so a single trio (16/17/18)
+	serves every extra breed - add a breed = add ONE <texture> line per slot + a
+	<textureIndexes> filter, NOT three more whole slots.
+
+	Each <texture> is one tile of the diffuse atlas (numTilesU x numTilesV). The atlas
+	is a local 4x4 (numTilesU=4 numTilesV=4): adults read sheepEwe_diffuse.dds (via
+	sheepEwe.i3d) and young read sheepLamb_diffuse.dds (via sheepLamb.i3d /
+	sheepLambBaby.i3d). The lamb atlas uses the SAME tile layout as the adult atlas,
+	so slots 16 (baby), 17 (kid) and 18 (adult) share identical per-breed tiles.
+-->
+<animalHusbandry>
+	<animals>
+		<!-- ========================= LANDRACE ========================= -->
+		<animal visualAnimalIndex="1" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLambBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLambBaby_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheepBaby" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="2" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLamb.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLamb_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="3" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepEwe.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/adult/sheepAdultAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<!-- ========================= STEINSCHAF ========================= -->
+		<animal visualAnimalIndex="4" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLambBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLambBaby_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheepBaby" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="5" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLamb.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLamb_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="6" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepEwe.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/adult/sheepAdultAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<!-- ========================= SWISS MOUNTAIN ========================= -->
+		<animal visualAnimalIndex="7" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLambBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLambBaby_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="1" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheepBaby" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="8" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLamb.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLamb_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="1" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="9" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepEwe.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/adult/sheepAdultAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="1" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<!-- ========================= BLACK WELSH ========================= -->
+		<animal visualAnimalIndex="10" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLambBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLambBaby_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="1" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheepBaby" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="11" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLamb.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLamb_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="1" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="12" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepEwe.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/adult/sheepAdultAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="1" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<!-- ========================= GOAT (must stay - SHEEP type includes goats) ========================= -->
+		<animal visualAnimalIndex="13" radius="0.4" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goatBaby/goatBaby_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/young/goatBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="0" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="1" tileVIndex="0" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="1" tileVIndex="1" numTilesU="2" numTilesV="2" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoatBaby" yellMinInterval="13000" yellMaxInterval="30000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="14" radius="0.5" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatKid.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goatKid/goatKid_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/young/goatKidAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="0" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="1" tileVIndex="0" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="1" tileVIndex="1" numTilesU="2" numTilesV="2" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoat" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="15" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.0" allowMilkingPlace="false" headOffset="0.5" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goat.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goat/goat_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/adult/goatAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="0" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="1" tileVIndex="0" numTilesU="2" numTilesV="2" mirrorV="false"/>
+				<texture multi="true" tileUIndex="1" tileVIndex="1" numTilesU="2" numTilesV="2" mirrorV="false"/>
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoat" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+
+		<!-- ================================================================ -->
+		<!-- SHARED EXTRA-BREED SLOTS  (16=baby, 17=kid, 18=adult)            -->
+		<!-- Each slot carries one texture VARIATION per breed. Breeds pick   -->
+		<!-- their variation with <textureIndexes> in ../../animals.xml:      -->
+		<!--    variation 1 = TEXEL    2 = SUFFOLK    3 = BLUE_FACED_LEICESTER -->
+		<!-- Tiles below BORROW base atlas tiles so they load now; once you    -->
+		<!-- paint a bigger atlas, repoint the i3d <Texture> and edit tile* /  -->
+		<!-- numTiles* on each <texture> line. Add a breed = add one <texture> -->
+		<!-- to each of 16/17/18 (NOT new slots).                             -->
+		<!-- ================================================================ -->
+		<animal visualAnimalIndex="16" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLambBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLambBaby_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="3" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 TEXEL -->
+				<texture multi="true" tileUIndex="3" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 SUFFOLK -->
+				<texture multi="true" tileUIndex="2" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BFL -->
+				<texture multi="true" tileUIndex="2" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 BLACKFACE -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 JACOB -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 CHEVIOT -->
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BELCLARE -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE - PLACEHOLDER tile (3,2); set U/V to where you painted EasyCare -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET - PLACEHOLDER tile (3,3); set U/V to where you painted Dorset -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheepBaby" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="17" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepLamb.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/lamb/sheepLamb_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/young/sheepLambAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="3" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 TEXEL -->
+				<texture multi="true" tileUIndex="3" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 SUFFOLK -->
+				<texture multi="true" tileUIndex="2" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BFL -->
+				<texture multi="true" tileUIndex="2" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 BLACKFACE -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 JACOB -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 CHEVIOT -->
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BELCLARE -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE - PLACEHOLDER tile (3,2); set U/V to where you painted EasyCare -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET - PLACEHOLDER tile (3,3); set U/V to where you painted Dorset -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="18" radius="1.2" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="sheepEwe.i3d" filenamePosed="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_posed.i3d" animation="$dataS/character/animals/domesticated/sheep/animations/adult/sheepAdultAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="3" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 TEXEL -->
+				<texture multi="true" tileUIndex="3" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 SUFFOLK -->
+				<texture multi="true" tileUIndex="2" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BFL -->
+				<texture multi="true" tileUIndex="2" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 BLACKFACE -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 JACOB - PLACEHOLDER tile (0,2); set U/V to where you painted Jacob -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 CHEVIOT - PLACEHOLDER tile (1,2); set U/V to where you painted Cheviot -->
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BELCLARE - PLACEHOLDER tile (2,2); set U/V to where you painted Belclare -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL - PLACEHOLDER tile (3,2); set U/V to where you painted Kerry Hill -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER - PLACEHOLDER tile (2,2); set U/V to where you painted Border Leicester -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK - PLACEHOLDER tile (3,2); set U/V to where you painted Norfolk -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE - PLACEHOLDER tile (3,2); set U/V to where you painted EasyCare -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET - PLACEHOLDER tile (3,3); set U/V to where you painted Dorset -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+
+		<!-- =====================================================================
+		     EXPANSION - adding a NEW extra breed costs ZERO new slots:
+		       1. Paint its colour onto a new tile of your atlas.
+		       2. Add ONE <texture> line (the new tile) to EACH of slots 16/17/18
+		          above - it becomes the next variation number (4, 5, ...).
+		       3. In ../../animals.xml, give that breed's subTypes a <visual> with
+		          visualAnimalIndex 16/17/18 and <textureIndexes><value>N</value>.
+		     Only add a brand-new slot (19+) if a breed needs a DIFFERENT mesh
+		     (e.g. a horned ram model), not just a different colour.
+		===================================================================== -->
+	</animals>
+	<sound>
+		<soundGroup name="yellSheep" volume="2.0" indoorVolume="0.3" range="50" innerRange="1">
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_01.wav"/>
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_02.wav"/>
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_03.wav"/>
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_04.wav"/>
+		</soundGroup>
+		<soundGroup name="yellSheepBaby" volume="1.0" indoorVolume="0.3" range="50" innerRange="1" pitch="1.2">
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_01.wav"/>
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_02.wav"/>
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_03.wav"/>
+			<sample filename="$data/sounds/animals/sheep/anmlSheepYell_04.wav"/>
+		</soundGroup>
+		<soundGroup name="yellGoat" volume="2.0" indoorVolume="0.3" range="50" innerRange="1">
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_01.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_02.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_03.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_04.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_05.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_06.wav"/>
+		</soundGroup>
+		<soundGroup name="yellGoatBaby" volume="1.0" indoorVolume="0.3" range="50" innerRange="1" pitch="1.15">
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_01.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_02.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_03.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_04.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_05.wav"/>
+			<sample filename="$data/sounds/animals/goat/anmlGoatYell_06.wav"/>
+		</soundGroup>
+		<soundGroup name="eat" volume="0.1" indoorVolume="0.01" range="20" innerRange="1">
+			<sample filename="$data/sounds/animals/cow/anmlCowEatLoop_01.wav"/>
+		</soundGroup>
+		<soundGroup name="walk" volume="1" indoorVolume="0.1" range="12" innerRange="0.4">
+			<sample filename="$data/sounds/animals/pig/anmlPigStep_01.wav"/>
+			<sample filename="$data/sounds/animals/pig/anmlPigStep_02.wav"/>
+			<sample filename="$data/sounds/animals/pig/anmlPigStep_03.wav"/>
+			<sample filename="$data/sounds/animals/pig/anmlPigStep_04.wav"/>
+			<sample filename="$data/sounds/animals/pig/anmlPigStep_05.wav"/>
+			<sample filename="$data/sounds/animals/pig/anmlPigStep_06.wav"/>
+		</soundGroup>
+	</sound>
+</animalHusbandry>

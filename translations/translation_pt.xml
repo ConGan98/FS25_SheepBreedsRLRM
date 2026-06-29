@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+	<texts>
+		<!-- Breed names -->
+		<text name="breed_texel" text="Texel"/>
+		<text name="breed_suffolk" text="Suffolk"/>
+		<text name="breed_blue_faced_leicester" text="Blue Faced Leicester"/>
+		<text name="breed_blackface" text="Black Face (Mountain)"/>
+		<text name="breed_jacob" text="Jacob"/>
+		<text name="breed_cheviot" text="Cheviot"/>
+		<text name="breed_belclare" text="Belclare"/>
+		<text name="breed_kerry_hill" text="Kerry Hill"/>
+		<text name="breed_border_leicester" text="Border Leicester"/>
+		<text name="breed_norfolk" text="Norfolk Horn"/>
+		<text name="breed_easycare" text="EasyCare"/>
+		<text name="breed_dorset" text="Dorset Horn"/>
+
+		<!-- Breed info shown in the purchase menu -->
+		<text name="breed_desc_texel" text="Raça de carne terminal pesada - excelente carcaça magra e crescimento rápido. Come mais, pouca lã."/>
+		<text name="breed_desc_suffolk" text="Carneiro terminal popular - cordeiros de crescimento rápido e bom rendimento de carne. Lã modesta."/>
+		<text name="breed_desc_blue_faced_leicester" text="Apreciado carneiro materno/de cruzamento - lã fina e cordeiros cruzados muito produtivos."/>
+		<text name="breed_desc_blackface" text="Resistente raça de montanha escocesa - prospera em pastagens pobres, baixa necessidade de alimento, lã grossa abundante."/>
+		<text name="breed_desc_jacob" text="Raça patrimonial de velo distintivo - baixas necessidades alimentares e lã especial de alto valor."/>
+		<text name="breed_desc_cheviot" text="Resistente raça de colina - resistente ao clima e de baixa manutenção, boa lã e carne."/>
+		<text name="breed_desc_belclare" text="Produtiva raça materna irlandesa - bom crescimento e sólido desempenho geral."/>
+		<text name="breed_desc_kerry_hill" text="Atraente raça de duplo propósito - lã de qualidade e produção constante de carne."/>
+		<text name="breed_desc_border_leicester" text="Grande raça materna de lã longa - velo pesado e fortes mães de cruzamento."/>
+		<text name="breed_desc_norfolk" text="Rara raça patrimonial resistente (com chifres) - pastadora econômica adequada a pastagens pobres."/>
+		<text name="breed_desc_easycare" text="Raça moderna de baixa manutenção - solta o próprio velo (sem tosquia), resistente e eficiente no alimento. Muito pouca lã."/>
+		<text name="breed_desc_dorset" text="Versátil raça de carne branca (com chifres) - reproduz-se fora de época para cordeiros o ano todo, boa lã."/>
+
+		<!-- Fill type titles: SHEEP_* = ewe, RAM_* = ram -->
+		<text name="fillType_sheep_texel" text="Ovelha Texel"/>
+		<text name="fillType_ram_texel" text="Carneiro Texel"/>
+		<text name="fillType_sheep_suffolk" text="Ovelha Suffolk"/>
+		<text name="fillType_ram_suffolk" text="Carneiro Suffolk"/>
+		<text name="fillType_sheep_blue_faced_leicester" text="Ovelha Blue Faced Leicester"/>
+		<text name="fillType_ram_blue_faced_leicester" text="Carneiro Blue Faced Leicester"/>
+		<text name="fillType_sheep_blackface" text="Ovelha Black Face"/>
+		<text name="fillType_ram_blackface" text="Carneiro Black Face"/>
+		<text name="fillType_sheep_jacob" text="Ovelha Jacob"/>
+		<text name="fillType_ram_jacob" text="Carneiro Jacob"/>
+		<text name="fillType_sheep_cheviot" text="Ovelha Cheviot"/>
+		<text name="fillType_ram_cheviot" text="Carneiro Cheviot"/>
+		<text name="fillType_sheep_belclare" text="Ovelha Belclare"/>
+		<text name="fillType_ram_belclare" text="Carneiro Belclare"/>
+		<text name="fillType_sheep_kerry_hill" text="Ovelha Kerry Hill"/>
+		<text name="fillType_ram_kerry_hill" text="Carneiro Kerry Hill"/>
+		<text name="fillType_sheep_border_leicester" text="Ovelha Border Leicester"/>
+		<text name="fillType_ram_border_leicester" text="Carneiro Border Leicester"/>
+		<text name="fillType_sheep_norfolk" text="Ovelha Norfolk Horn"/>
+		<text name="fillType_ram_norfolk" text="Carneiro Norfolk Horn"/>
+		<text name="fillType_sheep_easycare" text="Ovelha EasyCare"/>
+		<text name="fillType_ram_easycare" text="Carneiro EasyCare"/>
+		<text name="fillType_sheep_dorset" text="Ovelha Dorset Horn"/>
+		<text name="fillType_ram_dorset" text="Carneiro Dorset Horn"/>
+	</texts>
+</l10n>
