@@ -1,4 +1,8 @@
-# FS25 Sheep Breeds for RLRM
+<p align="center">
+  <img src="images/icon.png" alt="FS25 Sheep Breeds for RLRM" width="220"/>
+</p>
+
+<h1 align="center">FS25 Sheep Breeds for RLRM</h1>
 
 A breed pack for **Realistic Livestock – Ritter (RLRM)** that adds **12 real-world sheep breeds**,
 each with its own textures, age-specific store icons, and balanced stats.
