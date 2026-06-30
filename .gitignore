@@ -9,3 +9,6 @@ ehthumbs.db
 
 # Build output (zip the folder contents to ship; don't commit the zip)
 *.zip
+
+# Mod-site release copy (not part of the mod / repo)
+website_description.txt
