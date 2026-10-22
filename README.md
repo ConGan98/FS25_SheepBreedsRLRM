@@ -5,11 +5,13 @@
 <h1 align="center">FS25 Sheep Breeds for RLRM</h1>
 
 A breed pack for **Realistic Livestock – Ritter (RLRM)** that adds **12 real-world sheep breeds**,
-each with its own textures, age-specific store icons, and balanced stats.
+each with its own textures, age-specific store icons, and balanced stats — plus **coat stages**
+(shorn → fleece → heavy fleece) and **ram anatomy** on adult rams.
 
-> **This pack only edits / retextures Giants' existing in-game sheep models — it does NOT add any
-> new 3D models.** Every breed reuses the base game's sheep meshes (ewe / lamb / baby) with a
-> different texture, and horned breeds reuse the game's existing horn mesh.
+> **The breeds are built on Giants' existing sheep models.** Every breed reuses the base game's
+> sheep meshes (ewe / lamb / baby) with its own texture, and horned breeds reuse the game's horn
+> mesh. The adult model additionally carries the shorn and heavy-fleece coats (reshaped from
+> Giants' ewe mesh) and a small ram-anatomy mesh, all on the same skeleton and animations.
 
 ## Requirements
 
@@ -57,8 +59,38 @@ Welsh), so nothing is wildly out of line with the vanilla breeds. Each breed als
 info line in the purchase menu, and the pack is translated into 9 languages
 (EN, DE, FR, IT, ES, NL, PL, PT, RU).
 
+## Coats and rams
+
+**Coat stages.** Every adult sheep has three coats on the same skeleton, so all of the game's
+animations work with each of them:
+
+| Coat | When |
+|------|------|
+| Freshly shorn | the first 2 in-game months after shearing |
+| Standard fleece | growing back, up to 8 months after shearing — and any sheep that has never been shorn |
+| Heavy fleece | from 8 months after shearing until it is shorn again |
+
+Each sheep's coat is saved with the savegame and synced in multiplayer, and the shorn and
+heavy-fleece coats are textured for all 12 breeds.
+
+RLRM has no per-sheep shearing of its own, so a sheep is shorn with the console commands below or
+by a shearing mod that supports this pack (mods can call `SheepCoat.setShorn(animal, true)`).
+
+**Ram anatomy.** Adult rams show ram anatomy. It is hidden on ewes and on castrated males — straight
+away when you castrate a ram from the animal menu, and by the next in-game day when the herdsman does it.
+
+**Console commands** (host / single player):
+
+| Command | Does |
+|---------|------|
+| `sbCoatShearAll [true\|false]` | Shear every sheep (`true`, the default), or reset them to the standard fleece (`false`) |
+| `sbCoatSetAll shorn\|fleece\|woolly` | Put every sheep at the start of a coat stage |
+| `sbRamParts` | Re-check the ram anatomy on every sheep and report the counts |
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
 ## Credits
 
-- Breed textures, store icons and configuration by **Con_Gan**.
+- Breed textures, store icons, coats, ram anatomy and configuration by **Con_Gan**.
 - Built for **Realistic Livestock – Ritter**. The sheep meshes and horn model are Giants / RLRM
-  assets that are only retextured here — no new 3D models are added.
+  assets; the shorn and heavy-fleece coats are edits of Giants' ewe mesh.

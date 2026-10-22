@@ -1,18 +1,34 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>0.1.0.0</version>
+	<version>0.2.0.0</version>
 	<title>
 		<en>Sheep Breeds Pack for RLRM</en>
 		<de>Schafrassen-Paket für RLRM</de>
 	</title>
 	<description>
-		<en><![CDATA[Gives map-added sheep breeds (Texel, Suffolk, Blue Faced Leicester) their own dedicated, paintable mesh slots in Realistic Livestock RM - so they no longer render with base-game sheep textures.
+		<en><![CDATA[Adds 12 real-world sheep breeds to Realistic Livestock - Ritter: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare and Jacob - each as ewe and ram, with its own textures, store icons and balanced stats.
 
-Requires Realistic Livestock - Ritter version (FS25_RealisticLivestockRM) and a map that adds these breeds (e.g. Witcombe Park Farm).]]></en>
-		<de><![CDATA[Gibt von Maps hinzugefuegten Schafrassen (Texel, Suffolk, Blue Faced Leicester) eigene, bemalbare Mesh-Slots in Realistic Livestock RM - damit sie nicht mehr mit den Basis-Texturen dargestellt werden.
+Coat stages: a shorn sheep looks freshly shorn, grows back to the standard fleece, and turns into a heavy fleece 8 months after shearing. RLRM has no per-sheep shearing of its own, so sheep are shorn with the sbCoatShearAll console command or by a shearing mod that supports this pack. Adult rams show ram anatomy, hidden once castrated.
 
-Benoetigt Realistic Livestock - Ritter version (FS25_RealisticLivestockRM) und eine Map, die diese Rassen hinzufuegt (z.B. Witcombe Park Farm).]]></de>
+Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Refresh the animal dealer after loading the mod for the first time.
+
+Changelog 0.2.0.0:
+- Coat stages: shorn, standard fleece and heavy fleece, saved and synced in multiplayer
+- Ram anatomy on uncastrated adult rams
+- Console commands: sbCoatShearAll, sbCoatSetAll, sbRamParts
+- Fixed horns missing after loading a savegame]]></en>
+		<de><![CDATA[Fuegt Realistic Livestock - Ritter 12 echte Schafrassen hinzu: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare und Jacob - jeweils als Mutterschaf und Bock, mit eigenen Texturen, Shop-Bildern und ausgewogenen Werten.
+
+Fellstufen: ein geschorenes Schaf sieht frisch geschoren aus, waechst zum normalen Vlies nach und traegt 8 Monate nach der Schur ein schweres Vlies. RLRM hat keine eigene Schur einzelner Schafe, daher werden Schafe mit dem Konsolenbefehl sbCoatShearAll oder von einem Schur-Mod geschoren, der dieses Paket unterstuetzt. Ausgewachsene Boecke zeigen ihre Geschlechtsteile, die nach der Kastration ausgeblendet werden.
+
+Benoetigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Nach dem ersten Laden des Mods den Tierhaendler aktualisieren.
+
+Changelog 0.2.0.0:
+- Fellstufen: geschoren, normales Vlies und schweres Vlies, gespeichert und im Mehrspieler synchronisiert
+- Geschlechtsteile bei unkastrierten ausgewachsenen Boecken
+- Konsolenbefehle: sbCoatShearAll, sbCoatSetAll, sbRamParts
+- Fehlende Hoerner nach dem Laden eines Spielstands behoben]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>

@@ -12,3 +12,6 @@ ehthumbs.db
 
 # Mod-site release copy (not part of the mod / repo)
 website_description.txt
+
+# Blender working files (coat / ram build scripts, .blend files, previews) - not part of the mod
+blender/
