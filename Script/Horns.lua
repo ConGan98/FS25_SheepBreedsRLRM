@@ -15,6 +15,11 @@
 --     changes (RLRM's pipe-only path resolver can't parse a "0>..." index anyway).
 --   * Hooks FS25_RealisticLivestockRM.VisualAnimal.load, the same per-animal entry
 --     point RLRM uses to place the per-animal ear tags / monitor.
+--   * The hook goes in at SOURCE time (RLRM loads before this mod). Waiting for our
+--     first update() was too late on a savegame load: the husbandries update before
+--     mod listeners every frame, so a pen that was already ready built its visuals
+--     unhooked and stayed polled until the animal moved pen. As a safety net, the
+--     first update() also applies horns to every visual that already exists.
 -- =============================================================================
 
 local modDirectory = g_currentModDirectory
@@ -111,8 +116,30 @@ function SheepHornsHook:tryInstall()
     print("[SheepBreedsRLRM] Horns: hook installed; horned subTypes loaded.")
 end
 
-function SheepHornsHook:update(dt)
-    self:tryInstall()
+-- Apply horns to every visual RLRM has already built (e.g. before the hook existed).
+function SheepHornsHook:applyToExisting()
+    local husbandrySystem = g_currentMission ~= nil and g_currentMission.husbandrySystem or nil
+    if husbandrySystem == nil then return end
+
+    for _, placeable in ipairs(husbandrySystem.placeables) do
+        local clusterSystem = placeable.getClusterSystem ~= nil and placeable:getClusterSystem() or nil
+
+        if clusterSystem ~= nil and clusterSystem.animals ~= nil then
+            for _, animal in ipairs(clusterSystem.animals) do
+                if animal.visualAnimal ~= nil then self:applyHorns(animal.visualAnimal) end
+            end
+        end
+    end
 end
 
+function SheepHornsHook:update(dt)
+    self:tryInstall()
+
+    if self.installed and not self.sweptExisting then
+        self.sweptExisting = true
+        self:applyToExisting()
+    end
+end
+
+SheepHornsHook:tryInstall()
 addModEventListener(SheepHornsHook)
