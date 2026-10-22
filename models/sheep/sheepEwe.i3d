@@ -17,6 +17,8 @@
     <File fileId="12" filename="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_alpha.png"/>
     <File fileId="9" filename="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_normal.png"/>
     <File fileId="10" filename="$dataS/character/animals/domesticated/sheep/ewe/sheepEwe_specular.png"/>
+    <File fileId="13" filename="sheepEwe_shorn_diffuse.dds"/>
+    <File fileId="14" filename="sheepEwe_woolly_diffuse.dds"/>
   </Files>
 
 
@@ -38,6 +40,32 @@
     </Material>
     <Material name="sheepEwe_mat1" materialId="7" customShaderId="7" customShaderVariation="sssSpecularDirt_alphaMapSecondUV">
       <Texture fileId="8"/>
+      <Normalmap fileId="9"/>
+      <Glossmap fileId="10"/>
+      <Custommap name="alphaMap" fileId="12"/>
+      <CustomParameter name="sssColor" value="0.8 0.8 0.8 1"/>
+    </Material>
+    <Material name="sheepEweSheared_mat" materialId="90" customShaderId="7" customShaderVariation="sssSpecularDirt">
+      <Texture fileId="13"/>
+      <Normalmap fileId="9"/>
+      <Glossmap fileId="10"/>
+      <CustomParameter name="sssColor" value="0.8 0.8 0.8 1"/>
+    </Material>
+    <Material name="sheepEweSheared_mat1" materialId="91" customShaderId="7" customShaderVariation="sssSpecularDirt_alphaMapSecondUV">
+      <Texture fileId="13"/>
+      <Normalmap fileId="9"/>
+      <Glossmap fileId="10"/>
+      <Custommap name="alphaMap" fileId="12"/>
+      <CustomParameter name="sssColor" value="0.8 0.8 0.8 1"/>
+    </Material>
+    <Material name="sheepEweWoolly_mat" materialId="92" customShaderId="7" customShaderVariation="sssSpecularDirt">
+      <Texture fileId="14"/>
+      <Normalmap fileId="9"/>
+      <Glossmap fileId="10"/>
+      <CustomParameter name="sssColor" value="0.8 0.8 0.8 1"/>
+    </Material>
+    <Material name="sheepEweWoolly_mat1" materialId="93" customShaderId="7" customShaderVariation="sssSpecularDirt_alphaMapSecondUV">
+      <Texture fileId="14"/>
       <Normalmap fileId="9"/>
       <Glossmap fileId="10"/>
       <Custommap name="alphaMap" fileId="12"/>
@@ -140,12 +168,22 @@
       <TransformGroup name="LOD0" nodeId="77">
         <Shape name="sheepEweBody" translation="0 0.629663 0.213941" shapeId="2" clipDistance="300" nodeId="78" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="6"/>
         <Shape name="alpha" translation="0 0.770295 0.211412" shapeId="3" clipDistance="20" nodeId="79" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 26 27 38 39 47 48 49 50 51 54 55 56 59 60 61 62 63 64 65 66 67 68 71 72 73" materialIds="7"/>
+        <Shape name="sheepEweSheared" translation="0 0.629663 0.213941" shapeId="7" clipDistance="300" nodeId="93" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="90"/>
+        <Shape name="alphaSheared" translation="0 0.770295 0.211412" shapeId="10" clipDistance="20" nodeId="94" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 26 27 38 39 47 48 49 50 51 54 55 56 59 60 61 62 63 64 65 66 67 68 71 72 73" materialIds="91"/>
+        <Shape name="sheepEweWoolly" translation="0 0.629663 0.213941" shapeId="11" clipDistance="300" nodeId="95" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="92"/>
+        <Shape name="alphaWoolly" translation="0 0.770295 0.211412" shapeId="14" clipDistance="20" nodeId="96" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 26 27 38 39 47 48 49 50 51 54 55 56 59 60 61 62 63 64 65 66 67 68 71 72 73" materialIds="93"/>
+        <Shape name="ramParts" translation="0 0.629663 0.213941" shapeId="15" clipDistance="300" nodeId="97" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="6"/>
       </TransformGroup>
       <TransformGroup name="LOD1" nodeId="80">
         <Shape name="sheepEweBody" translation="0 0.629663 0.213941" shapeId="4" clipDistance="300" nodeId="81" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="6"/>
+        <Shape name="sheepEweSheared" translation="0 0.629663 0.213941" shapeId="8" clipDistance="300" nodeId="98" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="90"/>
+        <Shape name="sheepEweWoolly" translation="0 0.629663 0.213941" shapeId="12" clipDistance="300" nodeId="99" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="92"/>
+        <Shape name="ramParts" translation="0 0.629663 0.213941" shapeId="16" clipDistance="300" nodeId="100" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="6"/>
       </TransformGroup>
       <TransformGroup name="LOD2" nodeId="82">
         <Shape name="sheepEweBody" translation="0 0.629663 0.213941" shapeId="5" clipDistance="300" nodeId="83" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="6"/>
+        <Shape name="sheepEweSheared" translation="0 0.629663 0.213941" shapeId="9" clipDistance="300" nodeId="101" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="90"/>
+        <Shape name="sheepEweWoolly" translation="0 0.629663 0.213941" shapeId="13" clipDistance="300" nodeId="102" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="16 17 18 19 20 21 22 23 24 25 26 27 38 39 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75" materialIds="92"/>
       </TransformGroup>
     </TransformGroup>
     <Shape name="sheepProxy" shapeId="6" visibility="false" kinematic="true" collisionFilterGroup="0x200000" collisionFilterMask="0xfffffbff" linearDamping="0.5" angularDamping="0.5" nodeId="84" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="5"/>
