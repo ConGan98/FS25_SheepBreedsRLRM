@@ -24,9 +24,20 @@
 -- The visual: wraps RLRM's VisualAnimal.load, the per-animal entry point RLRM uses
 -- for monitors and ear tags, finds the coat nodes BY NAME under the animal's own
 -- root node and toggles their visibility. A model without the extra coats (lambs,
--- goats) is never touched, and one without a heavy fleece shows the fleece instead.
+-- goats) is never touched, and one without a heavy fleece shows the fleece instead. The Angora goats'
+-- mohair follows the same stages (Script/GoatModels.lua shows it), so they shear and regrow like sheep.
 -- The extra coats also get the animal's breed tile copied from the fleece body, in
 -- case the engine only tiles the shapes it knows about.
+--
+-- Long wool: the Black Face and the Blue Faced Leicester also wear a long-wool coat
+-- (blender/sheep_longwool.py: sbWoolShaggy*, sbWoolLocks*, hidden in LOD0 / LOD1) over
+-- the fleece and over the heavy fleece, in place of that coat's stock fringe. LONG_WOOL
+-- says which; shorn sheep show the shorn coat as every breed does.
+--
+-- Fluff: the other breeds but the EasyCare wear a short pile of wool tufts over the
+-- fleece (sbWoolFluff) and a longer one over the heavy fleece (sbWoolFluffHeavy), for
+-- depth (sheep_longwool.py, LOD0 only). It goes on top of the stock fringe, which stays.
+-- FLUFF says which breeds.
 --
 -- Hooks go in at source time, because the stream wrappers must exist on server and
 -- client before the first animal is synced - RLRM (FS25_RealisticLivestockRM) sorts
@@ -37,8 +48,12 @@
 --                                           (false = back to the never-shorn fleece)
 --   SheepCoat.setStage(animal, stage)       "shorn" | "fleece" | "woolly"; syncs in MP
 --   SheepCoat.getStage(animal), SheepCoat.isShorn(animal)
---   SheepCoat.applyToNode(rootNode, stage)  apply a coat to any copy of the visual
---                                           (stage may also be true/false = shorn/fleece)
+--   SheepCoat.applyToNode(rootNode, stage[, coat[, subTypeName]])
+--                                           apply a coat to any copy of the visual
+--                                           (stage may also be true/false = shorn/fleece;
+--                                           subTypeName, e.g. "SHEEP_BLACKFACE", adds the
+--                                           breed's long wool; without it the breed is read
+--                                           from the visual's atlas tile)
 -- Console (server/host):
 --   sbCoatShearAll [true|false]           shear every sheep, or reset to the fleece
 --   sbCoatSetAll <shorn|fleece|woolly>    put every sheep at the start of a stage
@@ -62,6 +77,35 @@ local COAT_NODES = {
     sheepEweBody = "fleece", alpha = "fleece",
     sheepEweSheared = "shorn", alphaSheared = "shorn",
     sheepEweWoolly = "woolly", alphaWoolly = "woolly",
+}
+-- the stock fringes a long-wool coat takes the place of
+local FRINGE_NODES = { alpha = true, alphaWoolly = true }
+-- breed (the subType without its SHEEP_ / RAM_ prefix) -> its long-wool coat node per stage
+local LONG_WOOL = {
+    BLACKFACE = { fleece = "sbWoolShaggy", woolly = "sbWoolShaggyHeavy" },
+    BLUE_FACED_LEICESTER = { fleece = "sbWoolLocks", woolly = "sbWoolLocksHeavy" },
+}
+-- breed -> its fluff node per stage (over the coat, next to its fringe)
+local FLUFF_COATS = { fleece = "sbWoolFluff", woolly = "sbWoolFluffHeavy" }
+local FLUFF = {
+    TEXEL = FLUFF_COATS, SUFFOLK = FLUFF_COATS, BELCLARE = FLUFF_COATS, BORDER_LEICESTER = FLUFF_COATS,
+    DORSET = FLUFF_COATS, CHEVIOT = FLUFF_COATS, KERRY_HILL = FLUFF_COATS, NORFOLK = FLUFF_COATS,
+    JACOB = FLUFF_COATS,
+}
+-- every extra wool node (long wool and fluff), shown one or two at a time
+local LONG_WOOL_NODES = {}
+for _, set in ipairs({ LONG_WOOL, FLUFF }) do
+    for _, coats in pairs(set) do
+        for _, name in pairs(coats) do LONG_WOOL_NODES[name] = true end
+    end
+end
+-- the same breeds by their tile "u,v" in the 4x4 ewe atlas (models/sheep/animals.xml), for a
+-- copy of the visual dressed without its subType (e.g. Animal Systems Realism's)
+local ATLAS_TILES = 4
+local WOOL_TILES = {
+    ["2,0"] = "BLUE_FACED_LEICESTER", ["2,1"] = "BLACKFACE",
+    ["3,1"] = "TEXEL", ["3,0"] = "SUFFOLK", ["0,3"] = "BELCLARE", ["2,3"] = "BORDER_LEICESTER",
+    ["3,2"] = "DORSET", ["1,2"] = "CHEVIOT", ["1,3"] = "KERRY_HILL", ["2,2"] = "NORFOLK", ["0,2"] = "JACOB",
 }
 
 
@@ -105,7 +149,11 @@ local function collectCoat(node, coat)
 
     if stage ~= nil then
         table.insert(coat[stage], node)
+        if FRINGE_NODES[name] then coat.fringe[node] = true end
         if name == "sheepEweBody" and coat.tileSource == nil then coat.tileSource = node end
+    elseif LONG_WOOL_NODES[name] then
+        coat.long[name] = coat.long[name] or {}
+        table.insert(coat.long[name], node)
     end
 
     for i = 0, getNumOfChildren(node) - 1 do
@@ -115,7 +163,7 @@ end
 
 
 function SheepCoat.findCoat(root)
-    local coat = { fleece = {}, shorn = {}, woolly = {}, tileSource = nil }
+    local coat = { fleece = {}, shorn = {}, woolly = {}, long = {}, fringe = {}, tileSource = nil }
     if root ~= nil and root ~= 0 then collectCoat(root, coat) end
     return coat
 end
@@ -126,10 +174,55 @@ local function hasExtraCoat(coat)
 end
 
 
+local function woolNode(set, subTypeName, stage)
+    if type(subTypeName) ~= "string" then return nil end
+    local breed = string.match(subTypeName, "^SHEEP_(.+)$") or string.match(subTypeName, "^RAM_(.+)$")
+    local coats = breed ~= nil and set[breed] or nil
+    return coats ~= nil and coats[stage] or nil
+end
+
+
+--- The long-wool coat node name for this subType at this stage, or nil.
+function SheepCoat.getLongWool(subTypeName, stage)
+    return woolNode(LONG_WOOL, subTypeName, stage)
+end
+
+
+--- The fluff node name (the short pile over the coat) for this subType at this stage, or nil.
+function SheepCoat.getFluff(subTypeName, stage)
+    return woolNode(FLUFF, subTypeName, stage)
+end
+
+
+-- The long-wool or fluff breed a visual shows by its atlas tile (engine: 1/numTilesU, 1/numTilesV,
+-- tileU/numTilesU, tileV/numTilesV), or nil - not tiled yet, another atlas, another breed.
+local function woolBreedFromTile(source)
+    if source == nil or not getHasShaderParameter(source, TILE_PARAM) then return nil end
+    local x, y, z, w = getShaderParameter(source, TILE_PARAM)
+    if x == nil or y == nil or x <= 0 or y <= 0 then return nil end
+    if math.floor(1 / x + 0.5) ~= ATLAS_TILES or math.floor(1 / y + 0.5) ~= ATLAS_TILES then return nil end
+
+    return WOOL_TILES[string.format("%d,%d", math.floor(z / x + 0.5), math.floor(w / y + 0.5))]
+end
+
+
+local function copyTile(source, nodes)
+    if source == nil or not getHasShaderParameter(source, TILE_PARAM) then return end
+    local x, y, z, w = getShaderParameter(source, TILE_PARAM)
+
+    for _, node in ipairs(nodes) do
+        if getHasShaderParameter(node, TILE_PARAM) then
+            setShaderParameter(node, TILE_PARAM, x, y, z, w, false)
+        end
+    end
+end
+
+
 --- Show one coat under rootNode. Returns false when the model has no extra coats.
 --- @param stage string|boolean  "shorn" | "fleece" | "woolly" (true/false = shorn/fleece)
 --- @param coat table|nil        a cached SheepCoat.findCoat(rootNode) result
-function SheepCoat.applyToNode(rootNode, stage, coat)
+--- @param subTypeName string|nil the animal's subType, for its breed's long wool or fluff
+function SheepCoat.applyToNode(rootNode, stage, coat, subTypeName)
     if rootNode == nil or rootNode == 0 then return false end
 
     if stage == true then
@@ -146,16 +239,30 @@ function SheepCoat.applyToNode(rootNode, stage, coat)
         for _, node in ipairs(coat[name]) do setVisibility(node, name == stage) end
     end
 
-    local source = coat.tileSource
-    if stage ~= SheepCoat.STAGE_FLEECE and source ~= nil and getHasShaderParameter(source, TILE_PARAM) then
-        local x, y, z, w = getShaderParameter(source, TILE_PARAM)
-
-        for _, node in ipairs(coat[stage]) do
-            if getHasShaderParameter(node, TILE_PARAM) then
-                setShaderParameter(node, TILE_PARAM, x, y, z, w, false)
-            end
-        end
+    -- the breed's long wool over this coat, in place of its fringe, or its fluff on top of
+    -- it; without a subType the breed comes from the visual's atlas tile
+    if subTypeName == nil then
+        local breed = woolBreedFromTile(coat.tileSource)
+        if breed ~= nil then subTypeName = "SHEEP_" .. breed end
     end
+    local wool = SheepCoat.getLongWool(subTypeName, stage)
+    if wool ~= nil and coat.long[wool] == nil then wool = nil end  -- an older model without it
+    local fluff = SheepCoat.getFluff(subTypeName, stage)
+    if fluff ~= nil and coat.long[fluff] == nil then fluff = nil end
+    for name, nodes in pairs(coat.long) do
+        for _, node in ipairs(nodes) do setVisibility(node, name == wool or name == fluff) end
+    end
+    if wool ~= nil then
+        for _, node in ipairs(coat[stage]) do
+            if coat.fringe[node] then setVisibility(node, false) end
+        end
+        copyTile(coat.tileSource, coat.long[wool])
+    end
+    if fluff ~= nil then copyTile(coat.tileSource, coat.long[fluff]) end
+    -- the spray marker moves to the decal fitted to this coat (Script/Marker.lua)
+    if SheepMarker ~= nil then SheepMarker.follow(rootNode, stage) end
+
+    if stage ~= SheepCoat.STAGE_FLEECE then copyTile(coat.tileSource, coat[stage]) end
 
     return true
 end
@@ -175,7 +282,7 @@ function SheepCoat.applyVisual(visualAnimal)
     local stage = SheepCoat.getStage(animal)
     if animal ~= nil then animal.sbCoatStage = stage end
 
-    SheepCoat.applyToNode(root, stage, visualAnimal.sbCoat)
+    SheepCoat.applyToNode(root, stage, visualAnimal.sbCoat, animal ~= nil and animal.subType or nil)
 end
 
 
@@ -348,8 +455,10 @@ local function forEachSheep(fn)
 
         if clusterSystem ~= nil and isSheepPen then
             for _, animal in ipairs(clusterSystem.animals) do
+                -- goats only when their coat follows the shearing (the Angora's mohair, Script/GoatModels.lua)
                 local isGoat = animal.subType ~= nil and string.find(animal.subType, "GOAT", 1, true) ~= nil
-                if not isGoat and fn(animal) then count = count + 1 end
+                local shearable = not isGoat or (SheepGoatModels ~= nil and SheepGoatModels.isShearable(animal.subType))
+                if shearable and fn(animal) then count = count + 1 end
             end
         end
     end

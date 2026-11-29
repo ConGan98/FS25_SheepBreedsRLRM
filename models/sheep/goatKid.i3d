@@ -14,6 +14,8 @@
     <File fileId="1" filename="../earTags.i3d"/>
     <File fileId="3" filename="../earTagsRight.i3d"/>
     <File fileId="2" filename="../monitor.i3d"/>
+    <File fileId="10" filename="../sprayedMarker.dds"/>
+    <File fileId="11" filename="../colourShader.xml"/>
   </Files>
 
 
@@ -31,6 +33,9 @@
       <CustomParameter name="sssColor" value="0.6 0.567 0.567 1"/>
     </Material>
     <Material name="standardSurface1" materialId="7" diffuseColor="0.4 0.4 0.4 1">
+    </Material>
+    <Material name="sbMarker_mat" materialId="8" specularColor="1 1 0" customShaderId="11">
+      <Texture fileId="10"/>
     </Material>
   </Materials>
 
@@ -123,6 +128,7 @@
           </TransformGroup>
         </TransformGroup>
       </TransformGroup>
+      <Shape name="sbMarker" shapeId="13" clipDistance="300" nodeId="187" visibility="false" castsShadows="false" receiveShadows="false" skinBindNodeIds="23 24 25 26 27 28 29 30 146 147 148 149 150 151 152 153 154 155 156 157 159 163 164 165 166 167 168 169 170 171 172 160 161 162 34 33 101 100 144 145 158" materialIds="8"/>
     </TransformGroup>
     <TransformGroup name="Goatkid" nodeId="173">
       <Shape name="goatkid_body" shapeId="1" clipDistance="300" nodeId="174" castsShadows="true" receiveShadows="true" skinBindNodeIds="23 24 25 26 27 28 29 30 146 147 148 149 150 151 152 153 154 155 156 157 159 163 164 165 166 167 168 169 170 171 172 160 161 162 34 33 101 100 144 145 158" materialIds="5"/>

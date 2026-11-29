@@ -14,6 +14,8 @@
     <File fileId="1" filename="../earTags.i3d"/>
     <File fileId="3" filename="../earTagsRight.i3d"/>
     <File fileId="2" filename="../monitor.i3d"/>
+    <File fileId="10" filename="../sprayedMarker.dds"/>
+    <File fileId="11" filename="../colourShader.xml"/>
   </Files>
 
 
@@ -32,6 +34,9 @@
       <CustomParameter name="sssColor" value="0.8 0.8 0.8 1"/>
     </Material>
     <Material name="standardSurface1" materialId="7" diffuseColor="0.4 0.4 0.4 1">
+    </Material>
+    <Material name="sbMarker_mat" materialId="8" specularColor="1 1 0" customShaderId="11">
+      <Texture fileId="10"/>
     </Material>
   </Materials>
 
@@ -123,6 +128,7 @@
           </TransformGroup>
         </TransformGroup>
       </TransformGroup>
+      <Shape name="sbMarker" shapeId="26" clipDistance="300" nodeId="226" visibility="false" castsShadows="false" receiveShadows="false" skinBindNodeIds="36 37 38 39 40 41 42 43 46 47 113 114 157 158 159 160 161 162 163 164 165 166 167 168 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 169 170" materialIds="8"/>
     </TransformGroup>
     <TransformGroup name="sheepLamb" nodeId="186">
       <TransformGroup name="LOD_0" nodeId="187">

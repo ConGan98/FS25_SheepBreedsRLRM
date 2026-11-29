@@ -17,6 +17,8 @@
     <File fileId="1" filename="../earTags.i3d"/>
     <File fileId="3" filename="../earTagsRight.i3d"/>
     <File fileId="2" filename="../monitor.i3d"/>
+    <File fileId="13" filename="../sprayedMarker.dds"/>
+    <File fileId="14" filename="../colourShader.xml"/>
   </Files>
 
 
@@ -42,6 +44,9 @@
       <CustomParameter name="atlasInvSizeAndOffsetUV" value="0.5 0.5 0 0.5"/>
     </Material>
     <Material name="lambert1" materialId="8" diffuseColor="0.501961 0.501961 0.501961 1">
+    </Material>
+    <Material name="sbMarker_mat" materialId="9" specularColor="1 1 0" customShaderId="14">
+      <Texture fileId="13"/>
     </Material>
   </Materials>
 
@@ -137,6 +142,7 @@
           <TransformGroup name="goat_udder_R_skin_jnt" translation="0.04371 -0.323452 0.039471" rotation="-180 90 0" nodeId="179"/>
         </TransformGroup>
       </TransformGroup>
+      <Shape name="sbMarker" shapeId="16" clipDistance="300" nodeId="198" visibility="false" castsShadows="false" receiveShadows="false" skinBindNodeIds="27 28 29 30 31 33 34 38 105 151 152 153 154 155 157 158 159 160 161 165 166 168 169 170 171 173 174 175 176 178 179 167 172 177 156 162 39 106 32 149 150 164 163" materialIds="9"/>
     </TransformGroup>
     <TransformGroup name="goat" nodeId="180">
       <Shape name="goat_body" shapeId="1" clipDistance="300" nodeId="181" castsShadows="true" receiveShadows="true" skinBindNodeIds="27 28 29 30 31 33 34 38 105 151 152 153 154 155 157 158 159 160 161 165 166 168 169 170 171 173 174 175 176 178 179 167 172 177 156 162 39 106 32 149 150 164 163" materialIds="5"/>

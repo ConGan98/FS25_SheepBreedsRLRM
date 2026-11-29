@@ -6,6 +6,11 @@ ehthumbs.db
 *~
 *.bak
 *.tmp
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
 
 # Build output (zip the folder contents to ship; don't commit the zip)
 *.zip
@@ -15,3 +20,12 @@ website_description.txt
 
 # Blender working files (coat / ram build scripts, .blend files, previews) - not part of the mod
 blender/
+*.blend
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# Exporter and game logs
+*.log
+*_export_log.txt

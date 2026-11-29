@@ -1,34 +1,56 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>0.2.0.0</version>
+	<version>0.3.0.0</version>
 	<title>
 		<en>Sheep Breeds Pack for RLRM</en>
 		<de>Schafrassen-Paket für RLRM</de>
 	</title>
 	<description>
-		<en><![CDATA[Adds 12 real-world sheep breeds to Realistic Livestock - Ritter: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare and Jacob - each as ewe and ram, with its own textures, store icons and balanced stats.
+		<en><![CDATA[Adds 12 real-world sheep breeds and 9 goat breeds to Realistic Livestock - Ritter, each with its own textures, store icons and balanced stats.
 
-Coat stages: a shorn sheep looks freshly shorn, grows back to the standard fleece, and turns into a heavy fleece 8 months after shearing. RLRM has no per-sheep shearing of its own, so sheep are shorn with the sbCoatShearAll console command or by a shearing mod that supports this pack. Adult rams show ram anatomy, hidden once castrated.
+Sheep: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare and Jacob - each as ewe and ram.
+Goats: Saanen, Toggenburg, British Alpine, Anglo-Nubian, Boer, Old Irish Goat, Bagot, Golden Guernsey and Angora - each as doe and buck. Every breed but the Angora gives goat milk, the dairy breeds the most; the Angora gives mohair, sold as wool.
+
+Coat stages: a shorn sheep looks freshly shorn, grows back to the standard fleece, and turns into a heavy fleece 8 months after shearing. The Black Face and the Blue Faced Leicester have long-wool coats and the other breeds but the EasyCare a short, fluffy pile of wool; the Angora's mohair is shorn the same way. RLRM has no per-animal shearing of its own, so animals are shorn with the sbCoatShearAll console command or by a shearing mod that supports this pack, such as Animal Systems Realism.
+
+Each horned sheep breed has its own real horns. The goats have horns by breed and sex, lop ears on the Anglo-Nubian and the Boer, their own buck body and beard, and long coats on the Old Irish Goat and the Angora. Rams and bucks show their anatomy, hidden once castrated.
+
+Every sheep and goat of the pack wears real ear tags with an Irish or UK number (console: sbEarTags IE|UK), shows a fitted spray mark when marked, and looks the same in a livestock trailer as in the pen.
 
 Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Refresh the animal dealer after loading the mod for the first time.
 
-Changelog 0.2.0.0:
-- Coat stages: shorn, standard fleece and heavy fleece, saved and synced in multiplayer
-- Ram anatomy on uncastrated adult rams
-- Console commands: sbCoatShearAll, sbCoatSetAll, sbRamParts
-- Fixed horns missing after loading a savegame]]></en>
-		<de><![CDATA[Fuegt Realistic Livestock - Ritter 12 echte Schafrassen hinzu: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare und Jacob - jeweils als Mutterschaf und Bock, mit eigenen Texturen, Shop-Bildern und ausgewogenen Werten.
+Changelog 0.3.0.0:
+- 9 goat breeds, with lop ears, horns by breed and sex, buck bodies and long coats
+- Angora mohair shearing
+- Real horns for each horned sheep breed, in their own colours
+- Long-wool coats for the Black Face and the Blue Faced Leicester, and a fluffy pile of wool on the other breeds
+- Real ear tags with Irish or UK numbers
+- Spray marks fitted to each body and coat, on sheep, lambs and goats
+- Own looks for the Dorset Horn, the EasyCare and the lambs; better faces and breed markings
+- Fixed: sheep and goats in a livestock trailer showed the wrong texture]]></en>
+		<de><![CDATA[Fuegt Realistic Livestock - Ritter 12 echte Schafrassen und 9 Ziegenrassen hinzu, jeweils mit eigenen Texturen, Shop-Bildern und ausgewogenen Werten.
 
-Fellstufen: ein geschorenes Schaf sieht frisch geschoren aus, waechst zum normalen Vlies nach und traegt 8 Monate nach der Schur ein schweres Vlies. RLRM hat keine eigene Schur einzelner Schafe, daher werden Schafe mit dem Konsolenbefehl sbCoatShearAll oder von einem Schur-Mod geschoren, der dieses Paket unterstuetzt. Ausgewachsene Boecke zeigen ihre Geschlechtsteile, die nach der Kastration ausgeblendet werden.
+Schafe: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare und Jacob - jeweils als Mutterschaf und Bock.
+Ziegen: Saanen, Toggenburg, British Alpine, Anglo-Nubian, Boer, Old Irish Goat, Bagot, Golden Guernsey und Angora - jeweils als Ziege und Bock. Jede Rasse ausser der Angora gibt Ziegenmilch, die Milchrassen am meisten; die Angora gibt Mohair, das als Wolle verkauft wird.
+
+Fellstufen: ein geschorenes Schaf sieht frisch geschoren aus, waechst zum normalen Vlies nach und traegt 8 Monate nach der Schur ein schweres Vlies. Black Face und Blue Faced Leicester haben ein langes Vlies und die anderen Rassen ausser EasyCare einen kurzen, flauschigen Wollflor; das Mohair der Angora wird genauso geschoren. RLRM hat keine eigene Schur einzelner Tiere, daher werden Tiere mit dem Konsolenbefehl sbCoatShearAll oder von einem Schur-Mod geschoren, der dieses Paket unterstuetzt, etwa Animal Systems Realism.
+
+Jede behornte Schafrasse hat ihre eigenen echten Hoerner. Die Ziegen haben Hoerner nach Rasse und Geschlecht, Schlappohren bei Anglo-Nubian und Boer, einen eigenen Bockkoerper und Bart und langes Fell bei Old Irish Goat und Angora. Schafboecke und Ziegenboecke zeigen ihre Geschlechtsteile, die nach der Kastration ausgeblendet werden.
+
+Jedes Schaf und jede Ziege des Pakets traegt echte Ohrmarken mit irischer oder britischer Nummer (Konsole: sbEarTags IE|UK), zeigt markiert eine passende Spruehmarkierung und sieht im Viehanhaenger genauso aus wie im Gehege.
 
 Benoetigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Nach dem ersten Laden des Mods den Tierhaendler aktualisieren.
 
-Changelog 0.2.0.0:
-- Fellstufen: geschoren, normales Vlies und schweres Vlies, gespeichert und im Mehrspieler synchronisiert
-- Geschlechtsteile bei unkastrierten ausgewachsenen Boecken
-- Konsolenbefehle: sbCoatShearAll, sbCoatSetAll, sbRamParts
-- Fehlende Hoerner nach dem Laden eines Spielstands behoben]]></de>
+Changelog 0.3.0.0:
+- 9 Ziegenrassen mit Schlappohren, Hoernern nach Rasse und Geschlecht, Bockkoerpern und langem Fell
+- Schur des Angora-Mohairs
+- Echte Hoerner fuer jede behornte Schafrasse, in eigenen Farben
+- Langes Vlies fuer Black Face und Blue Faced Leicester, flauschiger Wollflor fuer die anderen Rassen
+- Echte Ohrmarken mit irischer oder britischer Nummer
+- Spruehmarkierungen passend zu jedem Koerper und Fell, bei Schafen, Laemmern und Ziegen
+- Eigenes Aussehen fuer Dorset Horn, EasyCare und die Laemmer; bessere Gesichter und Rassemerkmale
+- Behoben: Schafe und Ziegen im Viehanhaenger zeigten die falsche Textur]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>

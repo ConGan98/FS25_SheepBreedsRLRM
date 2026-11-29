@@ -196,8 +196,8 @@
 				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL -->
 				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER -->
 				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK -->
-				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE - PLACEHOLDER tile (3,2); set U/V to where you painted EasyCare -->
-				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET - PLACEHOLDER tile (3,3); set U/V to where you painted Dorset -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET -->
 			</assets>
 			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionBaby.xml"/>
 			<audio eatSoundGroup="eat" yellSoundGroup="yellSheepBaby" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
@@ -215,8 +215,8 @@
 				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL -->
 				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER -->
 				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK -->
-				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE - PLACEHOLDER tile (3,2); set U/V to where you painted EasyCare -->
-				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET - PLACEHOLDER tile (3,3); set U/V to where you painted Dorset -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET -->
 			</assets>
 			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotionKid.xml"/>
 			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
@@ -228,14 +228,14 @@
 				<texture multi="true" tileUIndex="3" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 SUFFOLK -->
 				<texture multi="true" tileUIndex="2" tileVIndex="0" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BFL -->
 				<texture multi="true" tileUIndex="2" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 BLACKFACE -->
-				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 JACOB - PLACEHOLDER tile (0,2); set U/V to where you painted Jacob -->
-				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 CHEVIOT - PLACEHOLDER tile (1,2); set U/V to where you painted Cheviot -->
-				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BELCLARE - PLACEHOLDER tile (2,2); set U/V to where you painted Belclare -->
-				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL - PLACEHOLDER tile (3,2); set U/V to where you painted Kerry Hill -->
-				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER - PLACEHOLDER tile (2,2); set U/V to where you painted Border Leicester -->
-				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK - PLACEHOLDER tile (3,2); set U/V to where you painted Norfolk -->
-				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE - PLACEHOLDER tile (3,2); set U/V to where you painted EasyCare -->
-				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET - PLACEHOLDER tile (3,3); set U/V to where you painted Dorset -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 JACOB -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 CHEVIOT -->
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BELCLARE -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 KERRY_HILL -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 BORDER_LEICESTER -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 10 NORFOLK -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 11 EASYCARE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 12 DORSET -->
 			</assets>
 			<locomotion filename="$dataS/character/animals/domesticated/sheep/locomotion.xml"/>
 			<audio eatSoundGroup="eat" yellSoundGroup="yellSheep" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
@@ -251,6 +251,108 @@
 		     Only add a brand-new slot (19+) if a breed needs a DIFFERENT mesh
 		     (e.g. a horned ram model), not just a different colour.
 		===================================================================== -->
+	<!-- BEGIN goat breed slots (generated by blender/goat_pack_xml.py - edit goat_data.py, not here) -->
+		<!-- GOAT BREEDS: 19 = baby, 20 = kid, 21 = adult (goatBreedBaby / goatBreedKid / goatBreed.i3d,
+		     atlases goatBreedsKid_diffuse / goatBreeds_diffuse / goatBreedsHorns_diffuse); 22 / 23 / 24 the
+		     same lop-eared (goatBreedBabyLop / goatBreedKidLop / goatBreedLop.i3d). Variations:
+		     1=SAANEN  2=TOGGENBURG  3=BRITISH_ALPINE  4=ANGLO_NUBIAN  5=BOER  6=OLD_IRISH  7=BAGOT  8=GOLDEN_GUERNSEY  9=ANGORA -->
+		<animal visualAnimalIndex="19" radius="0.4" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBreedBaby.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goatBaby/goatBaby_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/young/goatBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 SAANEN -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 TOGGENBURG -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BRITISH_ALPINE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 ANGLO_NUBIAN -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 BOER -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 OLD_IRISH -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BAGOT -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 GOLDEN_GUERNSEY -->
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 ANGORA -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoatBaby" yellMinInterval="13000" yellMaxInterval="30000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="20" radius="0.5" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBreedKid.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goatKid/goatKid_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/young/goatKidAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 SAANEN -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 TOGGENBURG -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BRITISH_ALPINE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 ANGLO_NUBIAN -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 BOER -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 OLD_IRISH -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BAGOT -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 GOLDEN_GUERNSEY -->
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 ANGORA -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoat" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="21" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.0" allowMilkingPlace="false" headOffset="0.5" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBreed.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goat/goat_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/adult/goatAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 SAANEN -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 TOGGENBURG -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BRITISH_ALPINE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 ANGLO_NUBIAN -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 BOER -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 OLD_IRISH -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BAGOT -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 GOLDEN_GUERNSEY -->
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 ANGORA -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoat" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="22" radius="0.4" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBreedBabyLop.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goatBaby/goatBaby_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/young/goatBabyAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 SAANEN -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 TOGGENBURG -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BRITISH_ALPINE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 ANGLO_NUBIAN -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 BOER -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 OLD_IRISH -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BAGOT -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 GOLDEN_GUERNSEY -->
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 ANGORA -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotionBaby.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoatBaby" yellMinInterval="13000" yellMaxInterval="30000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="23" radius="0.5" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.5" allowMilkingPlace="false" headOffset="0.755" canEat="false" canDrink="false" canSleep="true" canEatDuringNight="false">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBreedKidLop.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goatKid/goatKid_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/young/goatKidAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 SAANEN -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 TOGGENBURG -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BRITISH_ALPINE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 ANGLO_NUBIAN -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 BOER -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 OLD_IRISH -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BAGOT -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 GOLDEN_GUERNSEY -->
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 ANGORA -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotionKid.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoat" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+		<animal visualAnimalIndex="24" radius="0.6" handleThreats="false" threatAwarenessRadius="5" slowingDistance="0.0" allowMilkingPlace="false" headOffset="0.5" canEat="true" canDrink="true" canSleep="true" canEatDuringNight="true">
+			<statesTimers idleMin="13333" idleMax="26666" sleepMin="120000" sleepMax="180000" restMin="18000" restMax="30000" grazeMin="11666" grazeMax="23332" chewMin="8000" chewMax="16000" eatMin="60000" eatMax="90000" wanderMin="10000" wanderMax="20000"/>
+			<assets filename="goatBreedLop.i3d" filenamePosed="$dataS/character/animals/domesticated/goat/goat/goat_posed.i3d" animation="$dataS/character/animals/domesticated/goat/animations/adult/goatAnimations.i3d" skeletonIndex="0" meshIndex="1" proxyIndex="2" shaderIndex="1|0">
+				<texture multi="true" tileUIndex="0" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 1 SAANEN -->
+				<texture multi="true" tileUIndex="1" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 2 TOGGENBURG -->
+				<texture multi="true" tileUIndex="2" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 3 BRITISH_ALPINE -->
+				<texture multi="true" tileUIndex="3" tileVIndex="3" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 4 ANGLO_NUBIAN -->
+				<texture multi="true" tileUIndex="0" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 5 BOER -->
+				<texture multi="true" tileUIndex="1" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 6 OLD_IRISH -->
+				<texture multi="true" tileUIndex="2" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 7 BAGOT -->
+				<texture multi="true" tileUIndex="3" tileVIndex="2" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 8 GOLDEN_GUERNSEY -->
+				<texture multi="true" tileUIndex="0" tileVIndex="1" numTilesU="4" numTilesV="4" mirrorV="false"/><!-- 9 ANGORA -->
+			</assets>
+			<locomotion filename="$dataS/character/animals/domesticated/goat/locomotion.xml"/>
+			<audio eatSoundGroup="eat" yellSoundGroup="yellGoat" yellMinInterval="8000" yellMaxInterval="20000" yellTimerCrowdScale="0.2"/>
+		</animal>
+	<!-- END goat breed slots -->
 	</animals>
 	<sound>
 		<soundGroup name="yellSheep" volume="2.0" indoorVolume="0.3" range="50" innerRange="1">
