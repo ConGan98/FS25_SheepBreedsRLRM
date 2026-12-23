@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>0.3.0.0</version>
+	<version>0.3.1.0</version>
 	<title>
 		<en>Sheep Breeds Pack for RLRM</en>
 		<de>Schafrassen-Paket für RLRM</de>
@@ -18,17 +18,13 @@ Each horned sheep breed has its own real horns. The goats have horns by breed an
 
 Every sheep and goat of the pack wears real ear tags with an Irish or UK number (console: sbEarTags IE|UK), shows a fitted spray mark when marked, and looks the same in a livestock trailer as in the pen.
 
-Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Refresh the animal dealer after loading the mod for the first time.
+Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM); weights, growth and values are set for RLRM 1.5. Refresh the animal dealer after loading the mod for the first time.
 
-Changelog 0.3.0.0:
-- 9 goat breeds, with lop ears, horns by breed and sex, buck bodies and long coats
-- Angora mohair shearing
-- Real horns for each horned sheep breed, in their own colours
-- Long-wool coats for the Black Face and the Blue Faced Leicester, and a fluffy pile of wool on the other breeds
-- Real ear tags with Irish or UK numbers
-- Spray marks fitted to each body and coat, on sheep, lambs and goats
-- Own looks for the Dorset Horn, the EasyCare and the lambs; better faces and breed markings
-- Fixed: sheep and goats in a livestock trailer showed the wrong texture]]></en>
+Changelog 0.3.1.0:
+- Prices for RLRM 1.5: every breed has its own meat and breeding values, worked out the way RLRM prices its own breeds
+- Lambs and kids grow on RLRM 1.5's growth curves, with birth weights to match each breed
+- Goats at their real weights (Saanen 65 / 85 kg, Boer 80 / 110 kg) with RLRM 1.5's goat values
+- Lower transport fees, as in RLRM 1.5]]></en>
 		<de><![CDATA[Fuegt Realistic Livestock - Ritter 12 echte Schafrassen und 9 Ziegenrassen hinzu, jeweils mit eigenen Texturen, Shop-Bildern und ausgewogenen Werten.
 
 Schafe: Texel, Suffolk, Blue Faced Leicester, Border Leicester, Belclare, Dorset Horn, Cheviot, Kerry Hill, Norfolk Horn, Black Face (Mountain), EasyCare und Jacob - jeweils als Mutterschaf und Bock.
@@ -40,17 +36,13 @@ Jede behornte Schafrasse hat ihre eigenen echten Hoerner. Die Ziegen haben Hoern
 
 Jedes Schaf und jede Ziege des Pakets traegt echte Ohrmarken mit irischer oder britischer Nummer (Konsole: sbEarTags IE|UK), zeigt markiert eine passende Spruehmarkierung und sieht im Viehanhaenger genauso aus wie im Gehege.
 
-Benoetigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Nach dem ersten Laden des Mods den Tierhaendler aktualisieren.
+Benoetigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM); Gewichte, Wachstum und Werte sind auf RLRM 1.5 abgestimmt. Nach dem ersten Laden des Mods den Tierhaendler aktualisieren.
 
-Changelog 0.3.0.0:
-- 9 Ziegenrassen mit Schlappohren, Hoernern nach Rasse und Geschlecht, Bockkoerpern und langem Fell
-- Schur des Angora-Mohairs
-- Echte Hoerner fuer jede behornte Schafrasse, in eigenen Farben
-- Langes Vlies fuer Black Face und Blue Faced Leicester, flauschiger Wollflor fuer die anderen Rassen
-- Echte Ohrmarken mit irischer oder britischer Nummer
-- Spruehmarkierungen passend zu jedem Koerper und Fell, bei Schafen, Laemmern und Ziegen
-- Eigenes Aussehen fuer Dorset Horn, EasyCare und die Laemmer; bessere Gesichter und Rassemerkmale
-- Behoben: Schafe und Ziegen im Viehanhaenger zeigten die falsche Textur]]></de>
+Changelog 0.3.1.0:
+- Preise fuer RLRM 1.5: jede Rasse hat eigene Fleisch- und Zuchtwerte, berechnet wie bei RLRMs eigenen Rassen
+- Laemmer und Kitze wachsen nach den Wachstumskurven von RLRM 1.5, mit passenden Geburtsgewichten je Rasse
+- Ziegen mit ihrem echten Gewicht (Saanen 65 / 85 kg, Boer 80 / 110 kg) und den Ziegenwerten von RLRM 1.5
+- Niedrigere Transportkosten wie in RLRM 1.5]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>

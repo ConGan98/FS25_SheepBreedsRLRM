@@ -17,6 +17,8 @@ the breeds:
 - **Real ear tags** with Irish or UK numbers
 - **Spray marks** fitted to each body and coat
 - **Livestock trailers** that show the animals as they look in the pen
+- **Prices for RLRM 1.5:** each breed has its own meat and breeding values, real weights and growth
+  curves
 
 > **The breeds are built on Giants' existing sheep and goat models.** Every breed reuses the base
 > game's sheep and goat meshes (adult / young / baby) with its own texture, on the same skeletons and
@@ -26,7 +28,10 @@ the breeds:
 ## Requirements
 
 - **[Realistic Livestock – Ritter (FS25_RealisticLivestockRM)](https://github.com/rittermod/FS25_RealisticLivestockRM)** — **required.**
-  This pack is a bridge for RLRM and does nothing on its own.
+  This pack is a bridge for RLRM and does nothing on its own. The breeds' weights, growth and values
+  are set for **[RLRM 1.5.0.0](https://github.com/rittermod/FS25_RealisticLivestockRM/releases/tag/v1.5.0.0)**
+  or newer (tested in game on its last pre-release and checked against the final version's code). With
+  an older RLRM the prices won't match the tables below.
 - **Animal Systems Realism** — optional. Its shearing and spray cans work with this pack's coats and
   spray marks.
 
@@ -41,57 +46,73 @@ After loading the mod for the first time, **refresh the animal dealer** so the n
 the buy list. Until the dealer is refreshed it will keep showing its old stock and the new breeds
 won't appear.
 
+### Updating from 0.3.0.0 or earlier
+Refresh the animal dealer again so its stock is made at the new weights. In an existing save, the goats
+keep their old, lighter weights and grow into their real ones; until they do, a goat sold for meat
+fetches less. A grown ewe or doe is valued mostly on her breeding, so her weight hardly changes what
+she's worth.
+
 ## Sheep breeds
 
 Each breed is available as a **ewe** (female) and a **ram** (male).
 
-| Breed | Horns | Ewe / Ram | Wool | Feed | Buy → Sell | Best for |
+| Breed | Horns | Ewe / Ram | Wool | Feed | Lamb / Ewe value | Best for |
 |-------|:-----:|----------:|:----:|:----:|-----------:|----------|
-| Texel | – | 75 / 100 kg | 60 | 116 | 1000 → 930 | Heavy terminal meat; lean carcass |
-| Suffolk | – | 75 / 100 kg | 60 | 116 | 900 → 837 | Terminal sire; fast-growing meat lambs |
-| Blue Faced Leicester | – | 70 / 92 kg | 70 | 112 | 1000 → 930 | Maternal / crossing sire; fine wool |
-| Border Leicester | – | 75 / 100 kg | 90 | 116 | 880 → 818 | Longwool; heavy fleece + strong mothers |
-| Belclare | – | 65 / 86 kg | 70 | 107 | 820 → 763 | Productive maternal all-rounder |
-| Dorset Horn | ✓ | 62 / 84 kg | 70 | 105 | 850 → 790 | Versatile meat; out-of-season lambing |
-| Cheviot | – | 55 / 73 kg | 80 | 99 | 750 → 698 | Hardy hill dual-purpose |
-| Kerry Hill | – | 55 / 73 kg | 80 | 99 | 780 → 725 | Dual-purpose; quality wool |
-| Norfolk Horn | ✓ | 55 / 73 kg | 65 | 99 | 800 → 744 | Rare hardy heritage grazer |
-| Black Face (Mountain) | ✓ | 58 / 78 kg | 90 | 101 | 700 → 651 | Hardy hill; heavy coarse wool, low feed |
-| EasyCare | – | 60 / 80 kg | 45 | 103 | 760 → 707 | Low-maintenance; sheds its fleece (minimal wool) |
-| Jacob | ✓ | 48 / 64 kg | 90 | 93 | 650 → 604 | Heritage; high-value speciality wool |
+| Texel | – | 75 / 100 kg | 60 | 116 | 255 / 1428 | Heavy terminal meat; lean carcass |
+| Suffolk | – | 75 / 100 kg | 60 | 116 | 246 / 1328 | Terminal sire; fast-growing meat lambs |
+| Blue Faced Leicester | – | 70 / 92 kg | 70 | 112 | 207 / 1408 | Maternal / crossing sire; fine wool |
+| Border Leicester | – | 75 / 100 kg | 90 | 116 | 227 / 1248 | Longwool; heavy fleece + strong mothers |
+| Belclare | – | 65 / 86 kg | 70 | 107 | 209 / 1191 | Productive maternal all-rounder |
+| Dorset Horn | ✓ | 62 / 84 kg | 70 | 105 | 195 / 1170 | Versatile meat; out-of-season lambing |
+| Cheviot | – | 55 / 73 kg | 80 | 99 | 163 / 848 | Hardy hill dual-purpose |
+| Kerry Hill | – | 55 / 73 kg | 80 | 99 | 163 / 880 | Dual-purpose; quality wool |
+| Norfolk Horn | ✓ | 55 / 73 kg | 65 | 99 | 158 / 853 | Rare hardy heritage grazer |
+| Black Face (Mountain) | ✓ | 58 / 78 kg | 90 | 101 | 167 / 835 | Hardy hill; heavy coarse wool, low feed |
+| EasyCare | – | 60 / 80 kg | 45 | 103 | 178 / 943 | Low-maintenance; sheds its fleece (minimal wool) |
+| Jacob | ✓ | 48 / 64 kg | 90 | 93 | 133 / 745 | Heritage; high-value speciality wool |
 
 **How to read the numbers**
-- **Ewe / Ram** — mature target weight in kg (bigger = more meat value when sold).
+- **Ewe / Ram** — adult weight in kg. Lambs grow towards it on RLRM's growth curves, fast at first and
+  fully grown at 3 years.
 - **Wool** — fleece yield per shear; higher = more wool income (45 = barely any → 90 = heavy fleece).
 - **Feed** — daily food/water appetite; higher = eats and drinks more.
-- **Buy → Sell** — adult price guide; RLRM also scales price by age and health.
+- **Lamb / Ewe value** — what RLRM 1.5 pays: a 6-month lamb sold for meat, and a ewe's breeding value at
+  3 years, in lamb, with average genetics. An open ewe is worth less, and RLRM also counts health,
+  genetics, age and, once grown, a year of wool. The dealer adds its markup when you buy.
 
 All stats are calibrated against RLRM's base sheep (Landrace, Steinschaf, Swiss Mountain, Black
-Welsh), so nothing is wildly out of line with the vanilla breeds.
+Welsh), so nothing is wildly out of line with the vanilla breeds. Growth and values follow RLRM 1.5's
+own: the lowland breeds grow like its Landrace and the hill and heritage breeds like its Black Welsh,
+and a lamb is worth about 5 per kg, more for the Texel and Suffolk carcass and less for the small
+hill breeds.
 
 ## Goat breeds
 
 Each breed is available as a **doe** (female) and a **buck** (male).
 
-| Breed | Horns (doe / buck) | Doe / Buck | Milk | Feed | Buy → Sell | Best for |
+| Breed | Horns (doe / buck) | Doe / Buck | Milk | Feed | Kid / Doe value | Best for |
 |-------|:------------------:|-----------:|:----:|:----:|-----------:|----------|
-| Saanen | – / – | 33 / 37 kg | 36 | 55 | 1725 → 1100 | Dairy: the highest milk yield of any goat |
-| Toggenburg | – / – | 28 / 31 kg | 30 | 50 | 1650 → 1050 | Dairy: high milk on moderate feed |
-| British Alpine | – / – | 30 / 35 kg | 33 | 53 | 1650 → 1050 | Dairy: high milk; a hardy forager |
-| Anglo-Nubian | – / – | 32 / 37 kg | 25 | 55 | 1875 → 1200 | Dairy: rich, creamy milk; lop ears |
-| Boer | ✓ / ✓ | 40 / 48 kg | 11 | 63 | 1950 → 1450 | Meat: fast growth, heavy carcass; lop ears |
-| Old Irish Goat | ✓ / ✓ | 20 / 24 kg | 14 | 40 | 1350 → 850 | Hardy and cheap to keep; long shaggy coat |
-| Bagot | ✓ / ✓ | 18 / 22 kg | 10 | 38 | 1800 → 900 | Rare heritage; small, hardy, eats little |
-| Golden Guernsey | – / – | 25 / 28 kg | 26 | 45 | 1950 → 1100 | Rare dairy; good milk on modest feed |
-| Angora | ✓ / ✓ | 19 / 26 kg | – | 45 | 1725 → 950 | Fibre: mohair, sold as wool (72) |
+| Saanen | – / – | 65 / 85 kg | 36 | 55 | 165 / 1580 | Dairy: the highest milk yield of any goat |
+| Toggenburg | – / – | 55 / 70 kg | 30 | 50 | 141 / 1508 | Dairy: high milk on moderate feed |
+| British Alpine | – / – | 60 / 80 kg | 33 | 53 | 153 / 1508 | Dairy: high milk; a hardy forager |
+| Anglo-Nubian | – / – | 63 / 85 kg | 25 | 55 | 160 / 1723 | Dairy: rich, creamy milk; lop ears |
+| Boer | ✓ / ✓ | 80 / 110 kg | 11 | 63 | 251 / 2082 | Meat: fast growth, heavy carcass; lop ears |
+| Old Irish Goat | ✓ / ✓ | 40 / 55 kg | 14 | 40 | 104 / 1221 | Hardy and cheap to keep; long shaggy coat |
+| Bagot | ✓ / ✓ | 35 / 50 kg | 10 | 38 | 92 / 1292 | Rare heritage; small, hardy, eats little |
+| Golden Guernsey | – / – | 50 / 65 kg | 26 | 45 | 129 / 1580 | Rare dairy; good milk on modest feed |
+| Angora | ✓ / ✓ | 38 / 60 kg | – | 45 | 100 / 1364 | Fibre: mohair, sold as wool (72) |
 
 **How to read the numbers**
-- **Doe / Buck** — mature target weight in kg, on RLRM's goat scale.
+- **Doe / Buck** — adult weight in kg. Kids grow towards it on RLRM's goat growth curves, fully grown
+  at 2½ years.
 - **Milk** — the doe's goat milk yield (RLRM's own goat gives 25). A doe starts milking when she kids.
-- **Feed** and **Buy → Sell** — the doe's, read as in the sheep table.
+- **Feed** — the doe's, read as in the sheep table.
+- **Kid / Doe value** — a 3-month kid sold for meat, and a doe's breeding value at 3 years, in kid.
+  As with the ewes, RLRM also counts health, genetics, age and a year of her milk (or mohair).
 
-All stats are factors on RLRM's own goat. Every breed but the Angora gives goat milk the way RLRM's
-goats do, the dairy breeds the most. The pack's goats breed with each other, not with sheep.
+All stats are scaled from RLRM's own goat (a 65 kg doe and an 85 kg buck); the Boer kid carries a meat
+premium. Every breed but the Angora gives goat milk the way RLRM's goats do, the dairy breeds the most.
+The pack's goats breed with each other, not with sheep.
 
 Every breed shows a short info line in the purchase menu, and the pack is translated into 9 languages
 (EN, DE, FR, IT, ES, NL, PL, PT, RU).

@@ -67,10 +67,13 @@
 
 		<!-- Breeds calibrated against RLRM base sheep; per-breed AND per-age store icons
 		     (images/<BREED>_BABY.dds, _LAMB.dds, .dds); breed info blurb; base reproduction.
-		     Horned breeds (horns="true" on adult visual) read by Script/Horns.lua. -->
+		     Horned breeds (horns="true" on adult visual) read by Script/Horns.lua.
+		     minWeight / maxWeight, <growth>, <valueAnchor> and <transportPrice> follow RLRM 1.5 and are
+		     written by blender/sheep_values.py (re-run it after changing a breed's targetWeight or sellPrice). -->
 
 		<!-- ===== TEXEL = variation 1 | icons TEXEL(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_TEXEL" fillTypeName="SHEEP_TEXEL" gender="female" minWeight="5.6" targetWeight="75.0" maxWeight="135.0" breed="TEXEL">
+		<subType subType="SHEEP_TEXEL" fillTypeName="SHEEP_TEXEL" gender="female" minWeight="5.3" targetWeight="75.0" maxWeight="112.5" breed="TEXEL">
+			<valueAnchor meat="255" herd="1428"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/TEXEL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_texel</description>
@@ -101,9 +104,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.3"/><key ageMonth="4.8" value="0.58"/><key ageMonth="18" value="0.83"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="1000"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="74"/><key ageMonth="36" value="930"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="22"/><key ageMonth="8" value="44"/><key ageMonth="36" value="46"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="48"/><key ageMonth="18" value="81"/></water>
@@ -114,7 +118,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="12"/><key ageMonth="18" value="60"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_TEXEL" fillTypeName="RAM_TEXEL" gender="male" minWeight="6.3" targetWeight="100.0" maxWeight="150.0" breed="TEXEL">
+		<subType subType="RAM_TEXEL" fillTypeName="RAM_TEXEL" gender="male" minWeight="5.5" targetWeight="100.0" maxWeight="150.0" breed="TEXEL">
+			<valueAnchor meat="262"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/TEXEL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_texel</description>
@@ -142,9 +147,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.21"/><key ageMonth="4.5" value="0.41"/><key ageMonth="18" value="0.82"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="125"/><key ageMonth="36" value="1250"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="106"/><key ageMonth="36" value="1088"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="32"/><key ageMonth="8" value="54"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="54"/><key ageMonth="18" value="86"/></water>
@@ -157,7 +163,8 @@
 		</subType>
 
 		<!-- ===== SUFFOLK = variation 2 | icons SUFFOLK(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_SUFFOLK" fillTypeName="SHEEP_SUFFOLK" gender="female" minWeight="5.6" targetWeight="75.0" maxWeight="135.0" breed="SUFFOLK">
+		<subType subType="SHEEP_SUFFOLK" fillTypeName="SHEEP_SUFFOLK" gender="female" minWeight="5.3" targetWeight="75.0" maxWeight="112.5" breed="SUFFOLK">
+			<valueAnchor meat="246" herd="1328"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/SUFFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_suffolk</description>
@@ -188,9 +195,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.3"/><key ageMonth="4.8" value="0.58"/><key ageMonth="18" value="0.83"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="81"/><key ageMonth="36" value="900"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="66"/><key ageMonth="36" value="837"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="20"/><key ageMonth="8" value="40"/><key ageMonth="36" value="42"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="48"/><key ageMonth="18" value="81"/></water>
@@ -201,7 +209,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="12"/><key ageMonth="18" value="60"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_SUFFOLK" fillTypeName="RAM_SUFFOLK" gender="male" minWeight="6.3" targetWeight="100.0" maxWeight="150.0" breed="SUFFOLK">
+		<subType subType="RAM_SUFFOLK" fillTypeName="RAM_SUFFOLK" gender="male" minWeight="5.5" targetWeight="100.0" maxWeight="150.0" breed="SUFFOLK">
+			<valueAnchor meat="252"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/SUFFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_suffolk</description>
@@ -229,9 +238,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.21"/><key ageMonth="4.5" value="0.41"/><key ageMonth="18" value="0.82"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="113"/><key ageMonth="36" value="1130"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="96"/><key ageMonth="36" value="983"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="29"/><key ageMonth="8" value="49"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="54"/><key ageMonth="18" value="86"/></water>
@@ -244,7 +254,8 @@
 		</subType>
 
 		<!-- ===== BLUE_FACED_LEICESTER = variation 3 | icons BLUE_FACED_LEICESTER(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_BLUE_FACED_LEICESTER" fillTypeName="SHEEP_BLUE_FACED_LEICESTER" gender="female" minWeight="5.4" targetWeight="70.0" maxWeight="135.0" breed="BLUE_FACED_LEICESTER">
+		<subType subType="SHEEP_BLUE_FACED_LEICESTER" fillTypeName="SHEEP_BLUE_FACED_LEICESTER" gender="female" minWeight="4.9" targetWeight="70.0" maxWeight="105.0" breed="BLUE_FACED_LEICESTER">
+			<valueAnchor meat="207" herd="1408"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BLUE_FACED_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_blue_faced_leicester</description>
@@ -275,9 +286,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.3"/><key ageMonth="4.8" value="0.58"/><key ageMonth="18" value="0.83"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="1000"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="74"/><key ageMonth="36" value="930"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="22"/><key ageMonth="8" value="44"/><key ageMonth="36" value="46"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="46"/><key ageMonth="18" value="77"/></water>
@@ -288,7 +300,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_BLUE_FACED_LEICESTER" fillTypeName="RAM_BLUE_FACED_LEICESTER" gender="male" minWeight="6.0" targetWeight="92.0" maxWeight="150.0" breed="BLUE_FACED_LEICESTER">
+		<subType subType="RAM_BLUE_FACED_LEICESTER" fillTypeName="RAM_BLUE_FACED_LEICESTER" gender="male" minWeight="5.1" targetWeight="92.0" maxWeight="138.0" breed="BLUE_FACED_LEICESTER">
+			<valueAnchor meat="210"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BLUE_FACED_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_blue_faced_leicester</description>
@@ -316,9 +329,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.21"/><key ageMonth="4.5" value="0.41"/><key ageMonth="18" value="0.82"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="125"/><key ageMonth="36" value="1250"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="106"/><key ageMonth="36" value="1088"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="32"/><key ageMonth="8" value="54"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="51"/><key ageMonth="18" value="81"/></water>
@@ -331,7 +345,8 @@
 		</subType>
 
 		<!-- ===== BLACKFACE = variation 4 (horned) | icons BLACKFACE(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_BLACKFACE" fillTypeName="SHEEP_BLACKFACE" gender="female" minWeight="4.9" targetWeight="58.0" maxWeight="135.0" breed="BLACKFACE">
+		<subType subType="SHEEP_BLACKFACE" fillTypeName="SHEEP_BLACKFACE" gender="female" minWeight="4.1" targetWeight="58.0" maxWeight="87.0" breed="BLACKFACE">
+			<valueAnchor meat="167" herd="835"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BLACKFACE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_blackface</description>
@@ -362,9 +377,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="63"/><key ageMonth="36" value="700"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="52"/><key ageMonth="36" value="651"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="16"/><key ageMonth="8" value="31"/><key ageMonth="36" value="33"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="42"/><key ageMonth="18" value="67"/></water>
@@ -375,7 +391,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_BLACKFACE" fillTypeName="RAM_BLACKFACE" gender="male" minWeight="5.4" targetWeight="78.0" maxWeight="150.0" breed="BLACKFACE">
+		<subType subType="RAM_BLACKFACE" fillTypeName="RAM_BLACKFACE" gender="male" minWeight="4.3" targetWeight="78.0" maxWeight="117.0" breed="BLACKFACE">
+			<valueAnchor meat="222"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BLACKFACE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_blackface</description>
@@ -403,9 +420,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="88"/><key ageMonth="36" value="875"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="75"/><key ageMonth="36" value="761"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="22"/><key ageMonth="8" value="38"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="46"/><key ageMonth="18" value="71"/></water>
@@ -418,7 +436,8 @@
 		</subType>
 
 		<!-- ===== JACOB = variation 5 (horned) | icons JACOB(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_JACOB" fillTypeName="SHEEP_JACOB" gender="female" minWeight="4.5" targetWeight="48.0" maxWeight="135.0" breed="JACOB">
+		<subType subType="SHEEP_JACOB" fillTypeName="SHEEP_JACOB" gender="female" minWeight="3.4" targetWeight="48.0" maxWeight="72.0" breed="JACOB">
+			<valueAnchor meat="133" herd="745"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/JACOB_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_jacob</description>
@@ -449,9 +468,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="58"/><key ageMonth="36" value="650"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="48"/><key ageMonth="36" value="604"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="14"/><key ageMonth="8" value="29"/><key ageMonth="36" value="30"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="3"/><key ageMonth="5" value="38"/><key ageMonth="18" value="59"/></water>
@@ -462,7 +482,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_JACOB" fillTypeName="RAM_JACOB" gender="male" minWeight="4.9" targetWeight="64.0" maxWeight="150.0" breed="JACOB">
+		<subType subType="RAM_JACOB" fillTypeName="RAM_JACOB" gender="male" minWeight="3.6" targetWeight="64.0" maxWeight="96.0" breed="JACOB">
+			<valueAnchor meat="176"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/JACOB_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_jacob</description>
@@ -490,9 +511,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="80"/><key ageMonth="36" value="800"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="68"/><key ageMonth="36" value="696"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="20"/><key ageMonth="8" value="35"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="3"/><key ageMonth="5" value="41"/><key ageMonth="18" value="62"/></water>
@@ -505,7 +527,8 @@
 		</subType>
 
 		<!-- ===== CHEVIOT = variation 6 | icons CHEVIOT(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_CHEVIOT" fillTypeName="SHEEP_CHEVIOT" gender="female" minWeight="4.7" targetWeight="55.0" maxWeight="135.0" breed="CHEVIOT">
+		<subType subType="SHEEP_CHEVIOT" fillTypeName="SHEEP_CHEVIOT" gender="female" minWeight="3.9" targetWeight="55.0" maxWeight="82.5" breed="CHEVIOT">
+			<valueAnchor meat="163" herd="848"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/CHEVIOT_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_cheviot</description>
@@ -536,9 +559,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="68"/><key ageMonth="36" value="750"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="56"/><key ageMonth="36" value="698"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="17"/><key ageMonth="8" value="33"/><key ageMonth="36" value="35"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="65"/></water>
@@ -549,7 +573,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="16"/><key ageMonth="18" value="80"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_CHEVIOT" fillTypeName="RAM_CHEVIOT" gender="male" minWeight="5.2" targetWeight="73.0" maxWeight="150.0" breed="CHEVIOT">
+		<subType subType="RAM_CHEVIOT" fillTypeName="RAM_CHEVIOT" gender="male" minWeight="4.1" targetWeight="73.0" maxWeight="109.5" breed="CHEVIOT">
+			<valueAnchor meat="214"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/CHEVIOT_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_cheviot</description>
@@ -577,9 +602,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="94"/><key ageMonth="36" value="940"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="80"/><key ageMonth="36" value="818"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="24"/><key ageMonth="8" value="41"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="45"/><key ageMonth="18" value="68"/></water>
@@ -592,7 +618,8 @@
 		</subType>
 
 		<!-- ===== BELCLARE = variation 7 | icons BELCLARE(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_BELCLARE" fillTypeName="SHEEP_BELCLARE" gender="female" minWeight="5.2" targetWeight="65.0" maxWeight="135.0" breed="BELCLARE">
+		<subType subType="SHEEP_BELCLARE" fillTypeName="SHEEP_BELCLARE" gender="female" minWeight="4.6" targetWeight="65.0" maxWeight="97.5" breed="BELCLARE">
+			<valueAnchor meat="209" herd="1191"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BELCLARE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_belclare</description>
@@ -623,9 +650,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.3"/><key ageMonth="4.8" value="0.58"/><key ageMonth="18" value="0.83"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="74"/><key ageMonth="36" value="820"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="61"/><key ageMonth="36" value="763"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="18"/><key ageMonth="8" value="36"/><key ageMonth="36" value="38"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="44"/><key ageMonth="18" value="73"/></water>
@@ -636,7 +664,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_BELCLARE" fillTypeName="RAM_BELCLARE" gender="male" minWeight="5.7" targetWeight="86.0" maxWeight="150.0" breed="BELCLARE">
+		<subType subType="RAM_BELCLARE" fillTypeName="RAM_BELCLARE" gender="male" minWeight="4.8" targetWeight="86.0" maxWeight="129.0" breed="BELCLARE">
+			<valueAnchor meat="213"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BELCLARE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_belclare</description>
@@ -664,9 +693,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.21"/><key ageMonth="4.5" value="0.41"/><key ageMonth="18" value="0.82"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="102"/><key ageMonth="36" value="1020"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="87"/><key ageMonth="36" value="887"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="26"/><key ageMonth="8" value="44"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="49"/><key ageMonth="18" value="77"/></water>
@@ -679,7 +709,8 @@
 		</subType>
 
 		<!-- ===== KERRY_HILL = variation 8 | icons KERRYHILL(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_KERRY_HILL" fillTypeName="SHEEP_KERRY_HILL" gender="female" minWeight="4.7" targetWeight="55.0" maxWeight="135.0" breed="KERRY_HILL">
+		<subType subType="SHEEP_KERRY_HILL" fillTypeName="SHEEP_KERRY_HILL" gender="female" minWeight="3.9" targetWeight="55.0" maxWeight="82.5" breed="KERRY_HILL">
+			<valueAnchor meat="163" herd="880"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/KERRYHILL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_kerry_hill</description>
@@ -710,9 +741,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="36" value="780"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="57"/><key ageMonth="36" value="725"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="17"/><key ageMonth="8" value="34"/><key ageMonth="36" value="36"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="65"/></water>
@@ -723,7 +755,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="16"/><key ageMonth="18" value="80"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_KERRY_HILL" fillTypeName="RAM_KERRY_HILL" gender="male" minWeight="5.2" targetWeight="73.0" maxWeight="150.0" breed="KERRY_HILL">
+		<subType subType="RAM_KERRY_HILL" fillTypeName="RAM_KERRY_HILL" gender="male" minWeight="4.1" targetWeight="73.0" maxWeight="109.5" breed="KERRY_HILL">
+			<valueAnchor meat="214"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/KERRYHILL_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_kerry_hill</description>
@@ -751,9 +784,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="98"/><key ageMonth="36" value="975"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="83"/><key ageMonth="36" value="848"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="25"/><key ageMonth="8" value="42"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="45"/><key ageMonth="18" value="68"/></water>
@@ -766,7 +800,8 @@
 		</subType>
 
 		<!-- ===== BORDER_LEICESTER = variation 9 | icons BORDER_LEICESTER(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_BORDER_LEICESTER" fillTypeName="SHEEP_BORDER_LEICESTER" gender="female" minWeight="5.6" targetWeight="75.0" maxWeight="135.0" breed="BORDER_LEICESTER">
+		<subType subType="SHEEP_BORDER_LEICESTER" fillTypeName="SHEEP_BORDER_LEICESTER" gender="female" minWeight="5.3" targetWeight="75.0" maxWeight="112.5" breed="BORDER_LEICESTER">
+			<valueAnchor meat="227" herd="1248"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BORDER_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_border_leicester</description>
@@ -797,9 +832,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.3"/><key ageMonth="4.8" value="0.58"/><key ageMonth="18" value="0.83"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="79"/><key ageMonth="36" value="880"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="65"/><key ageMonth="36" value="818"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="20"/><key ageMonth="8" value="39"/><key ageMonth="36" value="41"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="48"/><key ageMonth="18" value="81"/></water>
@@ -810,7 +846,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="18"/><key ageMonth="18" value="90"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_BORDER_LEICESTER" fillTypeName="RAM_BORDER_LEICESTER" gender="male" minWeight="6.3" targetWeight="100.0" maxWeight="150.0" breed="BORDER_LEICESTER">
+		<subType subType="RAM_BORDER_LEICESTER" fillTypeName="RAM_BORDER_LEICESTER" gender="male" minWeight="5.5" targetWeight="100.0" maxWeight="150.0" breed="BORDER_LEICESTER">
+			<valueAnchor meat="233"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/BORDER_LEICESTER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_border_leicester</description>
@@ -838,9 +875,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.21"/><key ageMonth="4.5" value="0.41"/><key ageMonth="18" value="0.82"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="110"/><key ageMonth="36" value="1100"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="94"/><key ageMonth="36" value="957"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="28"/><key ageMonth="8" value="48"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="5" value="54"/><key ageMonth="18" value="86"/></water>
@@ -853,7 +891,8 @@
 		</subType>
 
 		<!-- ===== NORFOLK = variation 10 (horned) | icons NORFOLK(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_NORFOLK" fillTypeName="SHEEP_NORFOLK" gender="female" minWeight="4.7" targetWeight="55.0" maxWeight="135.0" breed="NORFOLK">
+		<subType subType="SHEEP_NORFOLK" fillTypeName="SHEEP_NORFOLK" gender="female" minWeight="3.9" targetWeight="55.0" maxWeight="82.5" breed="NORFOLK">
+			<valueAnchor meat="158" herd="853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/NORFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_norfolk</description>
@@ -884,9 +923,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="72"/><key ageMonth="36" value="800"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="59"/><key ageMonth="36" value="744"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="18"/><key ageMonth="8" value="35"/><key ageMonth="36" value="37"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="41"/><key ageMonth="18" value="65"/></water>
@@ -897,7 +937,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="13"/><key ageMonth="18" value="65"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_NORFOLK" fillTypeName="RAM_NORFOLK" gender="male" minWeight="5.2" targetWeight="73.0" maxWeight="150.0" breed="NORFOLK">
+		<subType subType="RAM_NORFOLK" fillTypeName="RAM_NORFOLK" gender="male" minWeight="4.1" targetWeight="73.0" maxWeight="109.5" breed="NORFOLK">
+			<valueAnchor meat="208"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/NORFOLK_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_norfolk</description>
@@ -925,9 +966,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="100"/><key ageMonth="36" value="1000"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="85"/><key ageMonth="36" value="870"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="26"/><key ageMonth="8" value="43"/><key ageMonth="36" value="44"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="45"/><key ageMonth="18" value="68"/></water>
@@ -940,7 +982,8 @@
 		</subType>
 
 		<!-- ===== EASYCARE = variation 11 | icons EASYCARER(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_EASYCARE" fillTypeName="SHEEP_EASYCARE" gender="female" minWeight="5.0" targetWeight="60.0" maxWeight="135.0" breed="EASYCARE">
+		<subType subType="SHEEP_EASYCARE" fillTypeName="SHEEP_EASYCARE" gender="female" minWeight="4.2" targetWeight="60.0" maxWeight="90.0" breed="EASYCARE">
+			<valueAnchor meat="178" herd="943"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/EASYCARER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_easycare</description>
@@ -971,9 +1014,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="68"/><key ageMonth="36" value="760"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="56"/><key ageMonth="36" value="707"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="17"/><key ageMonth="8" value="33"/><key ageMonth="36" value="35"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="43"/><key ageMonth="18" value="69"/></water>
@@ -984,7 +1028,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="9"/><key ageMonth="18" value="45"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_EASYCARE" fillTypeName="RAM_EASYCARE" gender="male" minWeight="5.5" targetWeight="80.0" maxWeight="150.0" breed="EASYCARE">
+		<subType subType="RAM_EASYCARE" fillTypeName="RAM_EASYCARE" gender="male" minWeight="4.4" targetWeight="80.0" maxWeight="120.0" breed="EASYCARE">
+			<valueAnchor meat="235"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/EASYCARER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_easycare</description>
@@ -1012,9 +1057,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.9" value="0.25"/><key ageMonth="4.2" value="0.56"/><key ageMonth="18" value="0.78"/><key ageMonth="24" value="0.89"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="96"/><key ageMonth="36" value="960"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="82"/><key ageMonth="36" value="835"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="25"/><key ageMonth="8" value="42"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="47"/><key ageMonth="18" value="73"/></water>
@@ -1027,7 +1073,8 @@
 		</subType>
 
 		<!-- ===== DORSET = variation 12 (horned) | icons DORSET(_BABY/_LAMB) ===== -->
-		<subType subType="SHEEP_DORSET" fillTypeName="SHEEP_DORSET" gender="female" minWeight="5.0" targetWeight="62.0" maxWeight="135.0" breed="DORSET">
+		<subType subType="SHEEP_DORSET" fillTypeName="SHEEP_DORSET" gender="female" minWeight="4.3" targetWeight="62.0" maxWeight="93.0" breed="DORSET">
+			<valueAnchor meat="195" herd="1170"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/DORSET_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_dorset</description>
@@ -1058,9 +1105,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.3"/><key ageMonth="4.8" value="0.58"/><key ageMonth="18" value="0.83"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="76"/><key ageMonth="36" value="850"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="62"/><key ageMonth="36" value="790"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="100"/><key ageMonth="18" value="150"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="19"/><key ageMonth="8" value="37"/><key ageMonth="36" value="40"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="43"/><key ageMonth="18" value="70"/></water>
@@ -1071,7 +1119,8 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="70"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_DORSET" fillTypeName="RAM_DORSET" gender="male" minWeight="5.7" targetWeight="84.0" maxWeight="150.0" breed="DORSET">
+		<subType subType="RAM_DORSET" fillTypeName="RAM_DORSET" gender="male" minWeight="4.5" targetWeight="84.0" maxWeight="126.0" breed="DORSET">
+			<valueAnchor meat="204"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="images/DORSET_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_dorset</description>
@@ -1099,9 +1148,10 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1.8" value="0.21"/><key ageMonth="4.5" value="0.41"/><key ageMonth="18" value="0.82"/><key ageMonth="36" value="1"/></growth>
 			<buyPrice><key ageMonth="0" value="108"/><key ageMonth="36" value="1080"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="92"/><key ageMonth="36" value="940"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="125"/><key ageMonth="18" value="200"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="28"/><key ageMonth="8" value="47"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="4"/><key ageMonth="5" value="48"/><key ageMonth="18" value="75"/></water>
@@ -1115,7 +1165,12 @@
 
 	<!-- BEGIN goat subtypes (generated by blender/goat_pack_xml.py - edit goat_data.py, not here) -->
 		<!-- ===== Saanen doe = goat variation 1 | icons GOAT_SAANEN(_BABY/_KID), RAM_GOAT_SAANEN ===== -->
-		<subType subType="GOAT_SAANEN" fillTypeName="GOAT_SAANEN" statsBreeding="breedGoatsCount" gender="female" minWeight="3.93" targetWeight="32.5" maxWeight="98" breed="SAANEN">
+		<subType subType="GOAT_SAANEN" fillTypeName="GOAT_SAANEN" statsBreeding="breedGoatsCount" gender="female" minWeight="3.4" targetWeight="65" maxWeight="97.5" breed="SAANEN">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="165" herd="1580"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_SAANEN_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_saanen</description>
@@ -1146,10 +1201,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="230"/><key ageMonth="36" value="1725"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="110"/><key ageMonth="36" value="1100"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="33"/><key ageMonth="8" value="55"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="23"/></water>
@@ -1160,7 +1216,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="7.25"/><key ageMonth="18" value="36.25"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_SAANEN" fillTypeName="RAM_GOAT_SAANEN" statsBreeding="breedGoatsCount" gender="male" minWeight="4.15" targetWeight="37.2" maxWeight="122" breed="SAANEN">
+		<subType subType="RAM_GOAT_SAANEN" fillTypeName="RAM_GOAT_SAANEN" statsBreeding="breedGoatsCount" gender="male" minWeight="3.6" targetWeight="85" maxWeight="127.5" breed="SAANEN">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="280"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_SAANEN_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_saanen</description>
@@ -1188,10 +1250,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="260"/><key ageMonth="36" value="2010"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="165"/><key ageMonth="36" value="1650"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="82"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="26.4"/></water>
@@ -1202,7 +1265,12 @@
 			</output>
 		</subType>
 		<!-- ===== Toggenburg doe = goat variation 2 | icons GOAT_TOGGENBURG(_BABY/_KID), RAM_GOAT_TOGGENBURG ===== -->
-		<subType subType="GOAT_TOGGENBURG" fillTypeName="GOAT_TOGGENBURG" statsBreeding="breedGoatsCount" gender="female" minWeight="3.56" targetWeight="27.5" maxWeight="82" breed="TOGGENBURG">
+		<subType subType="GOAT_TOGGENBURG" fillTypeName="GOAT_TOGGENBURG" statsBreeding="breedGoatsCount" gender="female" minWeight="3.1" targetWeight="55" maxWeight="82.5" breed="TOGGENBURG">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="141" herd="1508"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_TOGGENBURG_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_toggenburg</description>
@@ -1233,10 +1301,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="220"/><key ageMonth="36" value="1650"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="105"/><key ageMonth="36" value="1050"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="32"/><key ageMonth="8" value="52"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="21"/></water>
@@ -1247,7 +1316,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="6"/><key ageMonth="18" value="30"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_TOGGENBURG" fillTypeName="RAM_GOAT_TOGGENBURG" statsBreeding="breedGoatsCount" gender="male" minWeight="3.69" targetWeight="30.6" maxWeight="101" breed="TOGGENBURG">
+		<subType subType="RAM_GOAT_TOGGENBURG" fillTypeName="RAM_GOAT_TOGGENBURG" statsBreeding="breedGoatsCount" gender="male" minWeight="3.2" targetWeight="70" maxWeight="105" breed="TOGGENBURG">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="234"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_TOGGENBURG_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_toggenburg</description>
@@ -1275,10 +1350,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="1925"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="160"/><key ageMonth="36" value="1575"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="48"/><key ageMonth="8" value="79"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="24.2"/></water>
@@ -1289,7 +1365,12 @@
 			</output>
 		</subType>
 		<!-- ===== British Alpine doe = goat variation 3 | icons GOAT_BRITISH_ALPINE(_BABY/_KID), RAM_GOAT_BRITISH_ALPINE ===== -->
-		<subType subType="GOAT_BRITISH_ALPINE" fillTypeName="GOAT_BRITISH_ALPINE" statsBreeding="breedGoatsCount" gender="female" minWeight="3.75" targetWeight="30" maxWeight="90" breed="BRITISH_ALPINE">
+		<subType subType="GOAT_BRITISH_ALPINE" fillTypeName="GOAT_BRITISH_ALPINE" statsBreeding="breedGoatsCount" gender="female" minWeight="3.2" targetWeight="60" maxWeight="90" breed="BRITISH_ALPINE">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="153" herd="1508"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_BRITISH_ALPINE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_british_alpine</description>
@@ -1320,10 +1401,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="220"/><key ageMonth="36" value="1650"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="105"/><key ageMonth="36" value="1050"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="32"/><key ageMonth="8" value="52"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="22"/></water>
@@ -1334,7 +1416,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="6.5"/><key ageMonth="18" value="32.5"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_BRITISH_ALPINE" fillTypeName="RAM_GOAT_BRITISH_ALPINE" statsBreeding="breedGoatsCount" gender="male" minWeight="4" targetWeight="35" maxWeight="115" breed="BRITISH_ALPINE">
+		<subType subType="RAM_GOAT_BRITISH_ALPINE" fillTypeName="RAM_GOAT_BRITISH_ALPINE" statsBreeding="breedGoatsCount" gender="male" minWeight="3.5" targetWeight="80" maxWeight="120" breed="BRITISH_ALPINE">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="265"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_BRITISH_ALPINE_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_british_alpine</description>
@@ -1362,10 +1450,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="1925"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="160"/><key ageMonth="36" value="1575"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="48"/><key ageMonth="8" value="79"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="25.3"/></water>
@@ -1376,7 +1465,12 @@
 			</output>
 		</subType>
 		<!-- ===== Anglo-Nubian doe = goat variation 4 | icons GOAT_ANGLO_NUBIAN(_BABY/_KID), RAM_GOAT_ANGLO_NUBIAN ===== -->
-		<subType subType="GOAT_ANGLO_NUBIAN" fillTypeName="GOAT_ANGLO_NUBIAN" statsBreeding="breedGoatsCount" gender="female" minWeight="3.86" targetWeight="31.5" maxWeight="94" breed="ANGLO_NUBIAN">
+		<subType subType="GOAT_ANGLO_NUBIAN" fillTypeName="GOAT_ANGLO_NUBIAN" statsBreeding="breedGoatsCount" gender="female" minWeight="3.3" targetWeight="63" maxWeight="94.5" breed="ANGLO_NUBIAN">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="160" herd="1723"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="images/GOAT_ANGLO_NUBIAN_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|8" earTagLeft="0|0|0|0|0|0|0|0|0|7" earTagRight="0|0|0|0|0|0|0|0|0|9">
 					<description>$l10n_breed_desc_anglo_nubian</description>
@@ -1407,10 +1501,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="1875"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="120"/><key ageMonth="36" value="1200"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="36"/><key ageMonth="8" value="60"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="21"/></water>
@@ -1421,7 +1516,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="5"/><key ageMonth="18" value="25"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_ANGLO_NUBIAN" fillTypeName="RAM_GOAT_ANGLO_NUBIAN" statsBreeding="breedGoatsCount" gender="male" minWeight="4.15" targetWeight="37.2" maxWeight="122" breed="ANGLO_NUBIAN">
+		<subType subType="RAM_GOAT_ANGLO_NUBIAN" fillTypeName="RAM_GOAT_ANGLO_NUBIAN" statsBreeding="breedGoatsCount" gender="male" minWeight="3.6" targetWeight="85" maxWeight="127.5" breed="ANGLO_NUBIAN">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="280"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="images/GOAT_ANGLO_NUBIAN_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|8" earTagLeft="0|0|0|0|0|0|0|0|0|7" earTagRight="0|0|0|0|0|0|0|0|0|9">
 					<description>$l10n_breed_desc_anglo_nubian</description>
@@ -1449,10 +1550,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="280"/><key ageMonth="36" value="2190"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="180"/><key ageMonth="36" value="1800"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="54"/><key ageMonth="8" value="90"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="24.2"/></water>
@@ -1463,7 +1565,12 @@
 			</output>
 		</subType>
 		<!-- ===== Boer doe = goat variation 5 | icons GOAT_BOER(_BABY/_KID), RAM_GOAT_BOER ===== -->
-		<subType subType="GOAT_BOER" fillTypeName="GOAT_BOER" statsBreeding="breedGoatsCount" gender="female" minWeight="4.46" targetWeight="40" maxWeight="120" breed="BOER">
+		<subType subType="GOAT_BOER" fillTypeName="GOAT_BOER" statsBreeding="breedGoatsCount" gender="female" minWeight="3.9" targetWeight="80" maxWeight="120" breed="BOER">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="251" herd="2082"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="images/GOAT_BOER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|8" earTagLeft="0|0|0|0|0|0|0|0|0|7" earTagRight="0|0|0|0|0|0|0|0|0|9">
 					<description>$l10n_breed_desc_boer</description>
@@ -1494,10 +1601,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="260"/><key ageMonth="36" value="1950"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="145"/><key ageMonth="36" value="1450"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="44"/><key ageMonth="8" value="72"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="23"/></water>
@@ -1508,7 +1616,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="2.25"/><key ageMonth="18" value="11.25"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_BOER" fillTypeName="RAM_GOAT_BOER" statsBreeding="breedGoatsCount" gender="male" minWeight="4.84" targetWeight="48.1" maxWeight="158" breed="BOER">
+		<subType subType="RAM_GOAT_BOER" fillTypeName="RAM_GOAT_BOER" statsBreeding="breedGoatsCount" gender="male" minWeight="4.2" targetWeight="110" maxWeight="165" breed="BOER">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="444"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" image="images/GOAT_BOER_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|8" earTagLeft="0|0|0|0|0|0|0|0|0|7" earTagRight="0|0|0|0|0|0|0|0|0|9">
 					<description>$l10n_breed_desc_boer</description>
@@ -1536,10 +1650,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="290"/><key ageMonth="36" value="2275"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="220"/><key ageMonth="36" value="2175"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="66"/><key ageMonth="8" value="109"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="26.4"/></water>
@@ -1550,7 +1665,12 @@
 			</output>
 		</subType>
 		<!-- ===== Old Irish Goat doe = goat variation 6 | icons GOAT_OLD_IRISH(_BABY/_KID), RAM_GOAT_OLD_IRISH ===== -->
-		<subType subType="GOAT_OLD_IRISH" fillTypeName="GOAT_OLD_IRISH" statsBreeding="breedGoatsCount" gender="female" minWeight="2.94" targetWeight="20" maxWeight="60" breed="OLD_IRISH">
+		<subType subType="GOAT_OLD_IRISH" fillTypeName="GOAT_OLD_IRISH" statsBreeding="breedGoatsCount" gender="female" minWeight="2.5" targetWeight="40" maxWeight="60" breed="OLD_IRISH">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="104" herd="1221"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_OLD_IRISH_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_old_irish</description>
@@ -1581,10 +1701,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="180"/><key ageMonth="36" value="1350"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="85"/><key ageMonth="36" value="850"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="26"/><key ageMonth="8" value="42"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="17"/></water>
@@ -1595,7 +1716,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="2.75"/><key ageMonth="18" value="13.75"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_OLD_IRISH" fillTypeName="RAM_GOAT_OLD_IRISH" statsBreeding="breedGoatsCount" gender="male" minWeight="3.19" targetWeight="24.1" maxWeight="79" breed="OLD_IRISH">
+		<subType subType="RAM_GOAT_OLD_IRISH" fillTypeName="RAM_GOAT_OLD_IRISH" statsBreeding="breedGoatsCount" gender="male" minWeight="2.8" targetWeight="55" maxWeight="82.5" breed="OLD_IRISH">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="188"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_OLD_IRISH_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_old_irish</description>
@@ -1623,10 +1750,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="200"/><key ageMonth="36" value="1575"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="130"/><key ageMonth="36" value="1275"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="39"/><key ageMonth="8" value="64"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="19.6"/></water>
@@ -1637,7 +1765,12 @@
 			</output>
 		</subType>
 		<!-- ===== Bagot doe = goat variation 7 | icons GOAT_BAGOT(_BABY/_KID), RAM_GOAT_BAGOT ===== -->
-		<subType subType="GOAT_BAGOT" fillTypeName="GOAT_BAGOT" statsBreeding="breedGoatsCount" gender="female" minWeight="2.71" targetWeight="17.5" maxWeight="52" breed="BAGOT">
+		<subType subType="GOAT_BAGOT" fillTypeName="GOAT_BAGOT" statsBreeding="breedGoatsCount" gender="female" minWeight="2.3" targetWeight="35" maxWeight="52.5" breed="BAGOT">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="92" herd="1292"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_BAGOT_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_bagot</description>
@@ -1668,10 +1801,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="240"/><key ageMonth="36" value="1800"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="900"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="27"/><key ageMonth="8" value="45"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="16"/></water>
@@ -1682,7 +1816,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="2"/><key ageMonth="18" value="10"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_BAGOT" fillTypeName="RAM_GOAT_BAGOT" statsBreeding="breedGoatsCount" gender="male" minWeight="3.02" targetWeight="21.9" maxWeight="72" breed="BAGOT">
+		<subType subType="RAM_GOAT_BAGOT" fillTypeName="RAM_GOAT_BAGOT" statsBreeding="breedGoatsCount" gender="male" minWeight="2.6" targetWeight="50" maxWeight="75" breed="BAGOT">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="172"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_BAGOT_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_bagot</description>
@@ -1710,10 +1850,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="270"/><key ageMonth="36" value="2100"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="135"/><key ageMonth="36" value="1350"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="40"/><key ageMonth="8" value="68"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="18.4"/></water>
@@ -1724,7 +1865,12 @@
 			</output>
 		</subType>
 		<!-- ===== Golden Guernsey doe = goat variation 8 | icons GOAT_GOLDEN_GUERNSEY(_BABY/_KID), RAM_GOAT_GOLDEN_GUERNSEY ===== -->
-		<subType subType="GOAT_GOLDEN_GUERNSEY" fillTypeName="GOAT_GOLDEN_GUERNSEY" statsBreeding="breedGoatsCount" gender="female" minWeight="3.36" targetWeight="25" maxWeight="75" breed="GOLDEN_GUERNSEY">
+		<subType subType="GOAT_GOLDEN_GUERNSEY" fillTypeName="GOAT_GOLDEN_GUERNSEY" statsBreeding="breedGoatsCount" gender="female" minWeight="2.9" targetWeight="50" maxWeight="75" breed="GOLDEN_GUERNSEY">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="129" herd="1580"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_GOLDEN_GUERNSEY_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_golden_guernsey</description>
@@ -1755,10 +1901,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="260"/><key ageMonth="36" value="1950"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="110"/><key ageMonth="36" value="1100"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="33"/><key ageMonth="8" value="55"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="19"/></water>
@@ -1769,7 +1916,13 @@
 				<pallets fillType="GOATMILK"><key ageMonth="0" value="0"/><key ageMonth="6" value="0"/><key ageMonth="6" value="5.25"/><key ageMonth="18" value="26.25"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_GOLDEN_GUERNSEY" fillTypeName="RAM_GOAT_GOLDEN_GUERNSEY" statsBreeding="breedGoatsCount" gender="male" minWeight="3.53" targetWeight="28.4" maxWeight="93" breed="GOLDEN_GUERNSEY">
+		<subType subType="RAM_GOAT_GOLDEN_GUERNSEY" fillTypeName="RAM_GOAT_GOLDEN_GUERNSEY" statsBreeding="breedGoatsCount" gender="male" minWeight="3.1" targetWeight="65" maxWeight="97.5" breed="GOLDEN_GUERNSEY">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="219"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_GOLDEN_GUERNSEY_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_golden_guernsey</description>
@@ -1797,10 +1950,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="290"/><key ageMonth="36" value="2275"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="165"/><key ageMonth="36" value="1650"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="50"/><key ageMonth="8" value="82"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="21.8"/></water>
@@ -1811,7 +1965,11 @@
 			</output>
 		</subType>
 		<!-- ===== Angora doe = goat variation 9 | icons GOAT_ANGORA(_BABY/_KID), RAM_GOAT_ANGORA ===== -->
-		<subType subType="GOAT_ANGORA" fillTypeName="GOAT_ANGORA" statsBreeding="breedGoatsCount" gender="female" minWeight="2.85" targetWeight="19" maxWeight="57" breed="ANGORA">
+		<subType subType="GOAT_ANGORA" fillTypeName="GOAT_ANGORA" statsBreeding="breedGoatsCount" gender="female" minWeight="2.5" targetWeight="38" maxWeight="57" breed="ANGORA">
+			<valueMeat finishAgeMonth="3" family="wool"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueAnchor meat="100" herd="1364"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_ANGORA_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_angora</description>
@@ -1842,10 +2000,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="1" value="0.07"/><key ageMonth="2" value="0.19"/><key ageMonth="3" value="0.24"/><key ageMonth="4" value="0.32"/><key ageMonth="8" value="0.51"/><key ageMonth="12" value="0.65"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="230"/><key ageMonth="36" value="1725"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="95"/><key ageMonth="36" value="950"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="50"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="28"/><key ageMonth="8" value="48"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="18"/></water>
@@ -1856,7 +2015,12 @@
 				<pallets fillType="WOOL"><key ageMonth="0" value="0"/><key ageMonth="6" value="14"/><key ageMonth="18" value="72"/></pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT_ANGORA" fillTypeName="RAM_GOAT_ANGORA" statsBreeding="breedGoatsCount" gender="male" minWeight="3.37" targetWeight="26.2" maxWeight="86" breed="ANGORA">
+		<subType subType="RAM_GOAT_ANGORA" fillTypeName="RAM_GOAT_ANGORA" statsBreeding="breedGoatsCount" gender="male" minWeight="2.9" targetWeight="60" maxWeight="90" breed="ANGORA">
+			<valueMeat finishAgeMonth="3" family="wool"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00"><key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/></valueHerdCurve>
+			<valueAnchor meat="203"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" image="images/GOAT_ANGORA_BABY.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_breed_desc_angora</description>
@@ -1884,10 +2048,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="2.5" value="0.13"/><key ageMonth="10" value="0.45"/><key ageMonth="30" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice><key ageMonth="0" value="260"/><key ageMonth="36" value="2010"/></buyPrice>
 			<sellPrice><key ageMonth="0" value="140"/><key ageMonth="36" value="1425"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="30"/><key ageMonth="8" value="125"/></transportPrice>
+			<transportPrice><key ageMonth="0" value="42"/><key ageMonth="8" value="71"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="3"/><key ageMonth="5" value="20"/><key ageMonth="18" value="40"/></straw>
 				<water><key ageMonth="0" value="2"/><key ageMonth="5" value="20.7"/></water>

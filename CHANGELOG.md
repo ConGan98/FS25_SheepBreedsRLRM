@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.1.0 — 2026-12-23
+
+### Changed
+- **Prices for RLRM 1.5.** RLRM 1.5 values each sheep and goat on its meat and on its worth as breeding
+  or wool or milk stock, instead of reading the price off a list by age. Every breed in the pack now has
+  its own values, worked out the way RLRM prices its own breeds:
+  - A lamb at 6 months is worth about 5 per kg: 255 for a Texel, 133 for a Jacob. A goat kid at
+    3 months is worth 92 (Bagot) to 251 (Boer).
+  - A ewe in lamb at 3 years is worth 745 (Jacob) to 1428 (Texel). The Blue Faced Leicester and the
+    Dorset Horn carry a breeding premium. A doe in kid is worth 1221 (Old Irish Goat) to 2082 (Boer).
+  - A grown sheep is never worth less than its wool, so an open Black Face or Jacob ewe sells on her
+    fleece.
+- **Growth curves.** Lambs and kids now grow on RLRM 1.5's growth curves, fast at first, instead of in
+  a straight line. Lowland sheep grow like RLRM's Landrace and hill and heritage sheep like its Black
+  Welsh, fully grown at 3 years; goats grow like RLRM's goat, fully grown at 2½ years. Birth weights
+  follow each breed's size, and the heaviest an animal can get is 1.5 times its adult weight.
+- **Goats at their real weights.** The goats were on RLRM's old half-size goat scale (a 33 kg Saanen
+  doe). They now weigh what the breed does, such as 65 / 85 kg for the Saanen and 80 / 110 kg for the
+  Boer, and use RLRM 1.5's goat values. The Angora is valued as a fibre goat.
+- **Transport fees** follow RLRM 1.5: about 15 to 110 an animal, down from 50 to 200.
+- **Needs RLRM 1.5.0.0** or newer for these prices (tested in game on its last pre-release and checked
+  against the final version's code). With an older RLRM the prices won't match the README tables.
+- After updating, refresh the animal dealer so its stock is made at the new weights. In an existing
+  save, the goats keep their old, lighter weights and grow into the new ones. Until they do, a goat
+  sold for meat fetches less.
+
 ## 0.3.0.0 — 2026-11-29
 
 ### Added
